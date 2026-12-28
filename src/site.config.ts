@@ -107,12 +107,16 @@ export const site = {
     photo: "Bonjour MB, je vous envoie ma photo en tenue MB pour la galerie des chic clientes.",
   },
 
-  // L'ouverture. La 1re vidéo est la seule jouée avec le son.
+  // L'ouverture. La 1re vidéo garde son propre son (l'accroche), puis la musique accompagne toutes les autres.
+  musique: "/medias/films/ouverture-musique.m4a",
   ouverture: [
     { video: "/medias/accueil/video-1.mp4", image: "/medias/accueil/video-1.jpg", nom: "Rouge à roses", cadre: "50% 60%", son: true },
     { video: "/medias/films/ouverture-vert.mp4", image: "/medias/films/ouverture-vert.jpg", nom: "Vert émeraude", cadre: "50% 22%", son: false },
-    { video: "/medias/films/ouverture-argent.mp4", image: "/medias/films/ouverture-argent.jpg", nom: "Blanc argent", cadre: "50% 22%", son: false },
+    { video: "/medias/films/ouverture-blanc.mp4", image: "/medias/films/ouverture-blanc.jpg", nom: "Blanc", cadre: "50% 30%", son: false },
     { video: "/medias/films/ouverture-grenat.mp4", image: "/medias/films/ouverture-grenat.jpg", nom: "Grenat", cadre: "50% 40%", son: false },
+    { video: "/medias/films/ouverture-argent.mp4", image: "/medias/films/ouverture-argent.jpg", nom: "Blanc argent", cadre: "50% 22%", son: false },
+    { video: "/medias/films/ouverture-fuchsia.mp4", image: "/medias/films/ouverture-fuchsia.jpg", nom: "Fuchsia", cadre: "50% 25%", son: false },
+    { video: "/medias/films/ouverture-fleurs.mp4", image: "/medias/films/ouverture-fleurs.jpg", nom: "Brun à fleurs", cadre: "50% 25%", son: false },
   ],
 
   // Un seul événement, toutes les tenues dans l'ordre. La plus récente passe en premier. "fond" est la couleur derrière les photos.

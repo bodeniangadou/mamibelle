@@ -14,7 +14,8 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 | Fichier | Où on le voit | Taille conseillée |
 |---|---|---|
 | `accueil/video-1.mp4` | L'ouverture, la vidéo rouge, jouée AVEC LE SON | 576 x 1024 ou plus, 6 s |
-| `films/ouverture-vert.mp4`, `ouverture-argent.mp4`, `ouverture-grenat.mp4` | La suite de l'ouverture, sans le son | 576 x 1024 ou plus, 6 à 8 s |
+| `films/ouverture-musique.m4a` | La musique sous toutes les vidéos de l'ouverture, sauf la rouge | 25 s |
+| `films/ouverture-vert.mp4`, `ouverture-blanc.mp4`... | La suite de l'ouverture : 6 vidéos de 4 s, sans leur son | 576 x 1024 ou plus, 6 à 8 s |
 | `films/pres-*.mp4` | « Le brodé, de tout près », page MB Brodé | 576 x 1024 ou plus, 3 à 5 s |
 | `films/vert.mp4`, `blanc.mp4`... | « MB en mouvement » et le défilé, sans le son | 480 x 854, 5 s |
 | `films/film-vert.mp4`... | La même vidéo en grand, avec le son, quand on la touche | 576 x 1024, 25 s |
