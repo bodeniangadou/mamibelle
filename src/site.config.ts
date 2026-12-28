@@ -109,7 +109,8 @@ export const site = {
 
   // L'ouverture. La 1re vidéo est la seule jouée avec le son.
   ouverture: [
-    { video: "/medias/films/ouverture-vert.mp4", image: "/medias/films/ouverture-vert.jpg", nom: "Vert émeraude", cadre: "50% 22%", son: true },
+    { video: "/medias/accueil/video-1.mp4", image: "/medias/accueil/video-1.jpg", nom: "Rouge à roses", cadre: "50% 60%", son: true },
+    { video: "/medias/films/ouverture-vert.mp4", image: "/medias/films/ouverture-vert.jpg", nom: "Vert émeraude", cadre: "50% 22%", son: false },
     { video: "/medias/films/ouverture-argent.mp4", image: "/medias/films/ouverture-argent.jpg", nom: "Blanc argent", cadre: "50% 22%", son: false },
     { video: "/medias/films/ouverture-grenat.mp4", image: "/medias/films/ouverture-grenat.jpg", nom: "Grenat", cadre: "50% 40%", son: false },
   ],
@@ -124,6 +125,7 @@ export const site = {
       { nom: "Vert émeraude", fond: "#0a3533", ...serie("emeraude", 5) },
       { nom: "Blanc et or", fond: "#40290a", ...serie("blanc", 9) },
       { nom: "Bleu nuit", fond: "#0d1535", ...serie("bleu", 5) },
+      { nom: "Blanc et franges d’or", fond: "#3a2008", ...serie("franges", 5) },
       { nom: "Grenat et or", fond: "#430a16", ...serie("grenat", 4) },
       { nom: "Noir", fond: "#151210", ...serie("noir", 3) },
       { nom: "Gris à fleurs", fond: "#2d302b", ...serie("fleurs", 3) },

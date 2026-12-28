@@ -13,7 +13,8 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 
 | Fichier | Où on le voit | Taille conseillée |
 |---|---|---|
-| `films/ouverture-vert.mp4`, `ouverture-argent.mp4`, `ouverture-grenat.mp4` | L'ouverture. La première est jouée AVEC LE SON | 576 x 1024 ou plus, 6 à 8 s |
+| `accueil/video-1.mp4` | L'ouverture, la vidéo rouge, jouée AVEC LE SON | 576 x 1024 ou plus, 6 s |
+| `films/ouverture-vert.mp4`, `ouverture-argent.mp4`, `ouverture-grenat.mp4` | La suite de l'ouverture, sans le son | 576 x 1024 ou plus, 6 à 8 s |
 | `films/pres-*.mp4` | « Le brodé, de tout près », page MB Brodé | 576 x 1024 ou plus, 3 à 5 s |
 | `films/vert.mp4`, `blanc.mp4`... | « MB en mouvement » et le défilé, sans le son | 480 x 854, 5 s |
 | `films/film-vert.mp4`... | La même vidéo en grand, avec le son, quand on la touche | 576 x 1024, 25 s |
@@ -53,7 +54,7 @@ dans `src/lib`.
   toucher : c'est une règle des navigateurs.
 - Si le son de la vidéo est une chanson connue, demandez l'autorisation avant une
   vraie mise en ligne.
-- `medias/brodes`, `medias/couture` et `medias/accueil` ne servent plus.
+- `medias/brodes` et `medias/couture` ne servent plus.
 - L'image d'aperçu sur WhatsApp est `public/partage.jpg`. Elle marche une fois le site en
   ligne, quand `adresse` est remplie dans `site.config.ts`.
 - Google ne référence pas le site (`robots` dans `src/app/layout.tsx`), car c'est
