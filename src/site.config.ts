@@ -134,9 +134,9 @@ export const site = {
     signature: "Confectionnée par Mamibelle",
     // Seulement les tenues qu'elle a vraiment faites
     tenues: [
+      { nom: "Blanc et or", fond: "#40290a", ...serie("blanc", 9) },
       { nom: "Vert bouteille", fond: "#0a3533", ...serie("emeraude", 5) },
       { nom: "Rouge et noir", fond: "#35091f", ...serie("prune", 5) },
-      { nom: "Blanc et or", fond: "#40290a", ...serie("blanc", 9) },
     ],
   },
 
