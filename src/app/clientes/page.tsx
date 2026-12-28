@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Mur from "@/composants/Mur";
-import Provisoire from "@/composants/Provisoire";
+import Galerie from "@/composants/Galerie";
 import { site, wa } from "@/site.config";
 
 export const metadata: Metadata = { title: "Nos chic clientes" };
@@ -16,8 +15,7 @@ export default function PageClientes() {
         </div>
       </section>
       <section className="page-corps">
-        <Mur />
-        <Provisoire />
+        <Galerie />
       </section>
     </>
   );

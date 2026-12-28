@@ -6,7 +6,6 @@ import Fumee from "@/composants/Fumee";
 import Portrait from "@/composants/Portrait";
 import Mur from "@/composants/Mur";
 import Videos from "@/composants/Videos";
-import Provisoire from "@/composants/Provisoire";
 import { Lien } from "@/composants/Cadre";
 import { site, wa } from "@/site.config";
 
@@ -46,8 +45,7 @@ export default function Accueil() {
             <h2>Nos chic clientes</h2>
             <Lien className="lien" href="/clientes">Toute la galerie</Lien>
           </div>
-          <Mur max={4} />
-          <Provisoire />
+          <Mur />
         </section>
       )}
       <Videos />

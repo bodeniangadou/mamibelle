@@ -9,6 +9,13 @@
     la petite mention « Photos provisoires » disparaît partout. */
 export const provisoire = true;
 
+/** Les couleurs du filtre des chic clientes, avec leur pastille. */
+export const teintes: Record<string, string> = {
+  Blanc: "#ece6da", Bleu: "#1f3d7a", Vert: "#0f6b5c", "Rose et rouge": "#b01f6e", Noir: "#141212", "Brun et gris": "#8a5a3a",
+};
+
+export type Cliente = { image: string; couleur: string; nom: string };
+
 export type Brode = {
   nom: string; // écrit sur la fiche et dans le message WhatsApp
   photos: string[]; // le brodé porté, en entier. La 1re et la 2e se voient en premier
@@ -68,6 +75,7 @@ export const site = {
     tenue: (nom: string) => `Bonjour MB, j’ai vu la tenue « ${nom} » sur votre site. J’aimerais la même pour mon événement.`,
     wousoulan: "Bonjour MB Wousoulan, j’aimerais commander. Quelles senteurs avez-vous ?",
     senteur: (nom: string) => `Bonjour MB Wousoulan, je suis intéressée par : ${nom}.`,
+    cliente: (n: number, couleur: string) => `Bonjour MB, j’ai vu la photo ${n} de vos chic clientes (couleur : ${couleur.toLowerCase()}). J’aimerais la même tenue.`,
     photo: "Bonjour MB, je vous envoie ma photo en tenue MB pour la galerie des chic clientes.",
   },
 
@@ -162,7 +170,35 @@ export const site = {
   trophee: { nom: "Nom du trophée", annee: "Année", image: "/medias/mamibelle/trophee.jpg" },
 
   // "nom" est facultatif. Mettez seulement des clientes d'accord pour y être.
-  clientes: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ image: `/medias/clientes/cliente-${n}.jpg`, nom: "" })),
+  // "couleur" sert au filtre de la galerie (les couleurs possibles sont dans "teintes", en haut).
+  clientes: [
+    { image: "/medias/clientes/cliente-1.jpg", couleur: "Bleu", nom: "" },
+    { image: "/medias/clientes/cliente-2.jpg", couleur: "Vert", nom: "" },
+    { image: "/medias/clientes/cliente-3.jpg", couleur: "Brun et gris", nom: "" },
+    { image: "/medias/clientes/cliente-4.jpg", couleur: "Bleu", nom: "" },
+    { image: "/medias/clientes/cliente-5.jpg", couleur: "Vert", nom: "" },
+    { image: "/medias/clientes/cliente-6.jpg", couleur: "Rose et rouge", nom: "" },
+    { image: "/medias/clientes/cliente-7.jpg", couleur: "Bleu", nom: "" },
+    { image: "/medias/clientes/cliente-8.jpg", couleur: "Blanc", nom: "" },
+    { image: "/medias/clientes/cliente-9.jpg", couleur: "Vert", nom: "" },
+    { image: "/medias/clientes/cliente-10.jpg", couleur: "Rose et rouge", nom: "" },
+    { image: "/medias/clientes/cliente-11.jpg", couleur: "Bleu", nom: "" },
+    { image: "/medias/clientes/cliente-12.jpg", couleur: "Blanc", nom: "" },
+    { image: "/medias/clientes/cliente-13.jpg", couleur: "Brun et gris", nom: "" },
+    { image: "/medias/clientes/cliente-14.jpg", couleur: "Bleu", nom: "" },
+    { image: "/medias/clientes/cliente-15.jpg", couleur: "Noir", nom: "" },
+    { image: "/medias/clientes/cliente-16.jpg", couleur: "Blanc", nom: "" },
+    { image: "/medias/clientes/cliente-17.jpg", couleur: "Rose et rouge", nom: "" },
+    { image: "/medias/clientes/cliente-18.jpg", couleur: "Vert", nom: "" },
+    { image: "/medias/clientes/cliente-19.jpg", couleur: "Blanc", nom: "" },
+    { image: "/medias/clientes/cliente-20.jpg", couleur: "Rose et rouge", nom: "" },
+    { image: "/medias/clientes/cliente-21.jpg", couleur: "Brun et gris", nom: "" },
+    { image: "/medias/clientes/cliente-22.jpg", couleur: "Vert", nom: "" },
+    { image: "/medias/clientes/cliente-23.jpg", couleur: "Bleu", nom: "" },
+    { image: "/medias/clientes/cliente-24.jpg", couleur: "Noir", nom: "" },
+    { image: "/medias/clientes/cliente-25.jpg", couleur: "Blanc", nom: "" },
+    { image: "/medias/clientes/cliente-26.jpg", couleur: "Vert", nom: "" },
+  ] as Cliente[],
 
   // Les vidéos « Vu sur TikTok »
   videos: [1, 2, 3, 4].map((n) => ({
@@ -171,7 +207,7 @@ export const site = {
     lien: "https://www.tiktok.com/@mamibellechoco",
   })),
 
-  credits: "Vidéo rouge : Tkas Photographie. Photos de l’événement : Mali Photo",
+  credits: "Vidéo rouge : Tkas Photographie. Photos : Mali Photo, DS Photo, Aminata Photo, Oumar Photo, West Vision",
   concept: "Concept non officiel, imaginé pour MB.",
   auteur: "", // votre nom ou votre marque
 };

@@ -18,7 +18,7 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 | `accueil/video-1.jpg` à `video-3.jpg` | L'image avant que la vidéo parte | 1080 x 1920 |
 | `evenement/prune-1.jpg`, `bleu-2.jpg`... | « Du début à la fin, c'est MB », les brodés, le défilé et les occasions. Le nombre de photos par tenue se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 x 996 |
 | `wousoulan/senteur-1.jpg` à `senteur-3.jpg` | Les produits | 900 x 1200 |
-| `clientes/cliente-1.jpg` à `cliente-8.jpg` | Chic clientes (les 4 premières sur l'accueil) | 1080 de large |
+| `clientes/cliente-1.jpg` à `cliente-26.jpg` | Chic clientes : le mur de l'accueil et la galerie. La couleur de chaque photo se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 de large |
 | `mamibelle/portrait.jpg` | Le grand portrait de la CEO | 1200 x 2000 |
 | `mamibelle/photo-1.jpg` à `photo-3.jpg` | Son histoire | 1000 x 1300 |
 | `mamibelle/trophee.jpg` | Le trophée | 1000 x 1000 |
@@ -61,5 +61,7 @@ dans `src/lib`.
   ligne, quand `adresse` est remplie dans `site.config.ts`.
 - Google ne référence pas le site (`robots` dans `src/app/layout.tsx`), car c'est
   un concept non officiel. À enlever si MB l'adopte.
+- Les photos portent la marque de leurs photographes : demandez leur accord et celui des
+  clientes avant une vraie mise en ligne.
 - Vidéo rouge : Tkas Photographie. Polices Marcellus et Jost, licence libre OFL.
 - Next.js, Tailwind, GSAP, Lenis.
