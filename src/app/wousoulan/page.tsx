@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Fumee from "@/composants/Fumee";
-import Provisoire from "@/composants/Provisoire";
 import { site, wa } from "@/site.config";
 
 export const metadata: Metadata = { title: "MB Wousoulan" };
@@ -23,7 +22,6 @@ export default function PageWousoulan() {
             <span>Demander sur WhatsApp</span>
           </a>
         ))}
-        <Provisoire />
       </section>
       <section className="etapes">
         <h2>Le bon geste</h2>

@@ -8,7 +8,7 @@ const MESURES = 3; // et chaque tenue, 3 temps
 
 /** Un événement, du début à la fin en MB : les tenues se suivent toutes seules, comme un film. */
 export default function Evenement() {
-  const { tenues, titre, texte } = site.evenement;
+  const { tenues, moment, titre, texte } = site.evenement;
   const [{ t, temps }, setOu] = useState({ t: 0, temps: 0 });
   const [visible, setVisible] = useState(false);
   const [cadres, setCadres] = useState(1); // une seule photo sur téléphone, trois sur grand écran
@@ -40,6 +40,7 @@ export default function Evenement() {
   return (
     <section className={"evenement" + (visible ? " joue" : "")} ref={section} data-sans-wa style={{ "--ton": tenue.fond } as React.CSSProperties} aria-label={titre}>
       <div className="ev-texte">
+        <p className="ev-moment">{moment}</p>
         <h2>{titre}</h2>
         <p>{texte}</p>
         <p className="ev-nom" key={tenue.nom}>{tenue.nom}</p>

@@ -11,7 +11,7 @@ export default function Catalogue() {
   const [ouverte, setOuverte] = useState(false);
   const [k, setK] = useState(0);
   const boite = useRef<HTMLDialogElement>(null);
-  const couleurs = useMemo(() => [...new Map(brodes.map((x) => [x.couleur, x.teinte]))], []);
+  const couleurs = useMemo(() => [...new Map([...brodes].reverse().map((x) => [x.couleur, x.teinte]))].reverse(), []);
   const liste = brodes.filter((x) => !couleur || x.couleur === couleur);
   const n = fiche.photos.length;
 

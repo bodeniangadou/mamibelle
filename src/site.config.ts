@@ -5,8 +5,7 @@
    gardant le même nom, sans rien toucher ici.
    ============================================================ */
 
-/** Mettez false quand vos vraies photos sont en place :
-    la petite mention « Photos provisoires » disparaît partout. */
+/** Mettez false quand le trophée est rempli : la mention « À compléter » disparaît. */
 export const provisoire = true;
 
 /** Les couleurs du filtre des chic clientes, avec leur pastille. */
@@ -26,7 +25,6 @@ export type Brode = {
   type: string; // ex. "Voile" ("" si vous ne savez pas)
 };
 
-const e = "/medias/evenement/";
 // Les photos d'une tenue : medias/evenement/nom-1.jpg, nom-2.jpg... (900 x 1600),
 // leur copie légère nom-1-m.jpg... (560 x 996) et nom-mini.jpg (144 x 256)
 const serie = (nom: string, combien: number) => ({
@@ -34,13 +32,46 @@ const serie = (nom: string, combien: number) => ({
   mini: `/medias/evenement/${nom}-mini.jpg`,
 });
 
+/** Les photos de medias/clientes, par leur numéro. */
+const client = (...n: number[]) => ({
+  photos: n.map((x) => `/medias/clientes/cliente-${x}.jpg`),
+  mini: `/medias/clientes/cliente-${n[0]}-m.jpg`,
+});
+
+/** Combien de brodés passent dans l'éventail de l'accueil : les premiers de la liste. */
+export const eventail = 11;
+
 export const brodes: Brode[] = [
+  { nom: "Fuchsia", ...client(6, 20), couleur: "Rose", teinte: "#b01f6e", marque: "", type: "" },
+  { nom: "Bleu roi", ...client(1), couleur: "Bleu", teinte: "#1f3d8a", marque: "", type: "" },
+  { nom: "Vert jade", ...client(18), couleur: "Vert", teinte: "#0f7a56", marque: "", type: "" },
+  { nom: "Blanc neige", ...client(16), couleur: "Blanc", teinte: "#f4f1ea", marque: "", type: "" },
+  { nom: "Rouge braise", ...client(10), couleur: "Rouge", teinte: "#c2402a", marque: "", type: "" },
+  { nom: "Bleu canard", ...client(22), couleur: "Bleu", teinte: "#0f6274", marque: "", type: "" },
+  { nom: "Bordeaux à roses", ...client(17), couleur: "Rouge", teinte: "#7a1f3a", marque: "", type: "" },
+  { nom: "Noir perlé", ...client(24), couleur: "Noir", teinte: "#141212", marque: "", type: "" },
+  { nom: "Bleu saphir", ...client(7), couleur: "Bleu", teinte: "#24346f", marque: "", type: "" },
+  { nom: "Blanc ivoire", ...client(8), couleur: "Blanc", teinte: "#e9e0cd", marque: "", type: "" },
+  { nom: "Gris à pétales", ...client(3), couleur: "Gris", teinte: "#8a9a96", marque: "", type: "" },
+  { nom: "Turquoise ajouré", ...client(2), couleur: "Vert", teinte: "#137f86", marque: "", type: "" },
+  { nom: "Cuivre", ...client(13), couleur: "Brun", teinte: "#9a5a34", marque: "", type: "" },
+  { nom: "Vert forêt", ...client(9), couleur: "Vert", teinte: "#14432f", marque: "", type: "" },
+  { nom: "Bleu étoilé", ...client(4, 23), couleur: "Bleu", teinte: "#18305e", marque: "", type: "" },
+  { nom: "Noir ample", ...client(15), couleur: "Noir", teinte: "#1a1716", marque: "", type: "" },
+  { nom: "Brun à volutes", ...client(21), couleur: "Brun", teinte: "#5d3a30", marque: "", type: "" },
+  { nom: "Vert lagon", ...client(5), couleur: "Vert", teinte: "#0e6f66", marque: "", type: "" },
+  { nom: "Bleu et noir", ...client(11), couleur: "Bleu", teinte: "#152c45", marque: "", type: "" },
+  { nom: "Blanc nacré", ...client(12), couleur: "Blanc", teinte: "#efe9e2", marque: "", type: "" },
+  { nom: "Bleu marine", ...client(14), couleur: "Bleu", teinte: "#131a40", marque: "", type: "" },
+  { nom: "Blanc à fleurs", ...client(25), couleur: "Blanc", teinte: "#f1ede6", marque: "", type: "" },
+  { nom: "Bleu lagune", ...client(26), couleur: "Vert", teinte: "#148a86", marque: "", type: "" },
+  { nom: "Grand blanc", ...client(19), couleur: "Blanc", teinte: "#f3eee4", marque: "", type: "" },
   { nom: "Prune et noir", ...serie("prune", 5), couleur: "Prune", teinte: "#7a1246", marque: "", type: "" },
   { nom: "Blanc", ...serie("blanc", 9), couleur: "Blanc", teinte: "#f1ede4", marque: "", type: "" },
   { nom: "Vert émeraude", ...serie("emeraude", 5), couleur: "Vert", teinte: "#125a58", marque: "", type: "" },
   { nom: "Grenat", ...serie("grenat", 4), couleur: "Rouge", teinte: "#6d1020", marque: "", type: "" },
   { nom: "Bleu nuit", ...serie("bleu", 5), couleur: "Bleu", teinte: "#17224f", marque: "", type: "" },
-  { nom: "Turquoise", ...serie("turquoise", 1), couleur: "Bleu", teinte: "#12999a", marque: "HKG", type: "" },
+  { nom: "Turquoise", ...serie("turquoise", 1), couleur: "Vert", teinte: "#12999a", marque: "HKG", type: "" },
   { nom: "Noir", ...serie("noir", 3), couleur: "Noir", teinte: "#161413", marque: "", type: "" },
   { nom: "Vert nuit", ...serie("vertnuit", 1), couleur: "Vert", teinte: "#163328", marque: "HKG", type: "" },
   { nom: "Gris à fleurs", ...serie("fleurs", 3), couleur: "Gris", teinte: "#7d8388", marque: "", type: "" },
@@ -81,13 +112,14 @@ export const site = {
 
   // L'ouverture. La 1re vidéo est la seule jouée avec le son.
   ouverture: [
-    { video: "/medias/accueil/video-1.mp4", image: "/medias/accueil/video-1.jpg", nom: "Rouge à roses", cadre: "50% 60%", son: true },
-    { video: "/medias/accueil/video-2.mp4", image: "/medias/accueil/video-2.jpg", nom: "Fuchsia", cadre: "52% 30%", son: false },
-    { video: "/medias/accueil/video-3.mp4", image: "/medias/accueil/video-3.jpg", nom: "Cuivre", cadre: "45% 40%", son: false },
+    { video: "/medias/films/ouverture-vert.mp4", image: "/medias/films/ouverture-vert.jpg", nom: "Vert émeraude", cadre: "50% 22%", son: true },
+    { video: "/medias/films/ouverture-argent.mp4", image: "/medias/films/ouverture-argent.jpg", nom: "Blanc argent", cadre: "50% 22%", son: false },
+    { video: "/medias/films/ouverture-grenat.mp4", image: "/medias/films/ouverture-grenat.jpg", nom: "Grenat", cadre: "50% 40%", son: false },
   ],
 
   // Un seul événement, toutes les tenues dans l'ordre. "fond" est la couleur derrière les photos.
   evenement: {
+    moment: "La cliente du moment",
     titre: "Du début à la fin, c’est MB.",
     texte: "Un seul événement, plusieurs tenues, et un seul choix pour toutes.",
     tenues: [
@@ -104,6 +136,8 @@ export const site = {
   brode: {
     accueil: "Des brodés de luxe HKG, vus comme ils se portent. Trouvez votre couleur.",
     intro: "Des brodés de luxe, choisis pièce par pièce. Trouvez votre couleur, puis demandez le vôtre.",
+    // Le tissu filmé de près
+    pres: ["vert", "argent", "grenat"].map((n) => ({ video: `/medias/films/pres-${n}.mp4`, image: `/medias/films/pres-${n}.jpg` })),
     reperes: [
       { mot: "HKG", texte: "La marque. Une maison de broderie autrichienne, connue pour ses brodés de luxe." },
       { mot: "Le voile", texte: "Un type de brodé. Il est léger, c’est pour ça qu’on l’appelle voile." },
@@ -114,20 +148,21 @@ export const site = {
     intro: "Vous choisissez le brodé, MB Couture en fait une tenue à vos mesures.",
     // Les tenues du défilé. "video" est facultatif.
     tenues: [
-      { image: e + "blanc-3.jpg", video: "", nom: "Blanc et or" },
-      { image: e + "emeraude-3.jpg", video: "", nom: "Vert émeraude" },
-      { image: e + "noir-3.jpg", video: "", nom: "Noir, le tombé" },
-      { image: e + "bleu-4.jpg", video: "", nom: "Bleu nuit" },
-      { image: e + "fleurs-1.jpg", video: "", nom: "Gris à fleurs, la traîne" },
-      { image: e + "grenat-2.jpg", video: "", nom: "Grenat et or" },
-      { image: e + "turquoise-1.jpg", video: "", nom: "Turquoise, grandes manches" },
-      { image: e + "prune-1.jpg", video: "", nom: "Prune et noir" },
+      { image: "/medias/films/blanc.jpg", video: "/medias/films/blanc.mp4", nom: "Blanc, le grand volume" },
+      { image: "/medias/clientes/cliente-13.jpg", video: "", nom: "Cuivre" },
+      { image: "/medias/clientes/cliente-2.jpg", video: "", nom: "Turquoise, la traîne" },
+      { image: "/medias/films/fuchsia.jpg", video: "/medias/films/fuchsia.mp4", nom: "Fuchsia drapé" },
+      { image: "/medias/clientes/cliente-9.jpg", video: "", nom: "Vert forêt, les manches capes" },
+      { image: "/medias/clientes/cliente-4.jpg", video: "", nom: "Bleu étoilé" },
+      { image: "/medias/films/fleurs.jpg", video: "/medias/films/fleurs.mp4", nom: "Brun à fleurs jaunes" },
+      { image: "/medias/clientes/cliente-15.jpg", video: "", nom: "Noir ample" },
+      { image: "/medias/clientes/cliente-21.jpg", video: "", nom: "Brun à volutes, coupe sirène" },
     ],
     occasions: [
-      { nom: "Mariage", image: e + "blanc-1.jpg", texte: "Pour la mariée, ses sœurs et ses amies : une tenue qui se voit de loin et se regarde de près." },
-      { nom: "Baptême", image: e + "bleu-1.jpg", texte: "Une coupe élégante et confortable, du matin jusqu’au dernier invité." },
-      { nom: "Fête", image: e + "emeraude-1.jpg", texte: "Tabaski, Ramadan ou anniversaire : la tenue neuve que tout le monde attend." },
-      { nom: "Soirée", image: e + "noir-1.jpg", texte: "Un corsage travaillé, une traîne, et toute la lumière sur vous." },
+      { nom: "Mariage", image: "/medias/clientes/cliente-19.jpg", texte: "Pour la mariée, ses sœurs et ses amies : une tenue qui se voit de loin et se regarde de près." },
+      { nom: "Baptême", image: "/medias/clientes/cliente-5.jpg", texte: "Une coupe élégante et confortable, du matin jusqu’au dernier invité." },
+      { nom: "Fête", image: "/medias/clientes/cliente-11.jpg", texte: "Tabaski, Ramadan ou anniversaire : la tenue neuve que tout le monde attend." },
+      { nom: "Soirée", image: "/medias/clientes/cliente-24.jpg", texte: "Un corsage travaillé, une traîne, et toute la lumière sur vous." },
     ],
     etapes: [
       { nom: "Choisir", texte: "Votre brodé et votre modèle." },
@@ -163,7 +198,12 @@ export const site = {
     devise: "L’élégance est la seule beauté qui ne se fane jamais",
     abonnes: "164,5K",
     abonnesTexte: "abonnés la suivent sur TikTok",
-    photos: ["/medias/mamibelle/photo-1.jpg", "/medias/mamibelle/photo-2.jpg", "/medias/mamibelle/photo-3.jpg"],
+// "video" est facultatif, comme pour le défilé.
+    photos: [
+      { image: "/medias/videos/video-3.jpg", video: "/medias/videos/video-3.mp4" },
+      { image: "/medias/mamibelle/photo-3.jpg", video: "" },
+      { image: "/medias/videos/video-1.jpg", video: "/medias/videos/video-1.mp4" },
+    ],
   },
 
   // Écrivez le vrai nom et l'année dès que vous les avez.
@@ -200,14 +240,17 @@ export const site = {
     { image: "/medias/clientes/cliente-26.jpg", couleur: "Vert", nom: "" },
   ] as Cliente[],
 
-  // Les vidéos « Vu sur TikTok »
-  videos: [1, 2, 3, 4].map((n) => ({
-    video: `/medias/videos/video-${n}.mp4`,
-    image: `/medias/videos/video-${n}.jpg`,
-    lien: "https://www.tiktok.com/@mamibellechoco",
-  })),
+  // Nos vidéos. "video" tourne sans le son dans la page, "film" s'ouvre en grand avec le son.
+  videos: [
+    { nom: "Vert émeraude", video: "/medias/films/vert.mp4", image: "/medias/films/vert.jpg", film: "/medias/films/film-vert.mp4" },
+    { nom: "Blanc", video: "/medias/films/blanc.mp4", image: "/medias/films/blanc.jpg", film: "/medias/films/film-blanc.mp4" },
+    { nom: "Grenat", video: "/medias/films/grenat.mp4", image: "/medias/films/grenat.jpg", film: "/medias/films/film-grenat.mp4" },
+    { nom: "Brun à fleurs jaunes", video: "/medias/films/fleurs.mp4", image: "/medias/films/fleurs.jpg", film: "/medias/films/film-fleurs.mp4" },
+    { nom: "Blanc argent", video: "/medias/films/argent.mp4", image: "/medias/films/argent.jpg", film: "/medias/films/film-argent.mp4" },
+    { nom: "Fuchsia", video: "/medias/films/fuchsia.mp4", image: "/medias/films/fuchsia.jpg", film: "/medias/films/film-fuchsia.mp4" },
+  ],
 
-  credits: "Vidéo rouge : Tkas Photographie. Photos : Mali Photo, DS Photo, Aminata Photo, Oumar Photo, West Vision",
+  credits: "Vidéos : Tkas Photographie, Mali Photo, kenmakeup5. Photos : Mali Photo, DS Photo, Aminata Photo, Oumar Photo, West Vision",
   concept: "Concept non officiel, imaginé pour MB.",
   auteur: "", // votre nom ou votre marque
 };

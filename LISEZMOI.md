@@ -13,21 +13,21 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 
 | Fichier | Où on le voit | Taille conseillée |
 |---|---|---|
-| `accueil/video-1.mp4` | Ouverture, jouée AVEC LE SON (6 s) | 1080 x 1920 |
-| `accueil/video-2.mp4`, `video-3.mp4` | Ouverture, sans le son (5 à 6 s) | 1080 x 1920 |
-| `accueil/video-1.jpg` à `video-3.jpg` | L'image avant que la vidéo parte | 1080 x 1920 |
-| `evenement/prune-1.jpg`, `bleu-2.jpg`... | « Du début à la fin, c'est MB », les brodés, le défilé et les occasions. Le nombre de photos par tenue se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 x 996 |
+| `films/ouverture-vert.mp4`, `ouverture-argent.mp4`, `ouverture-grenat.mp4` | L'ouverture. La première est jouée AVEC LE SON | 576 x 1024 ou plus, 6 à 8 s |
+| `films/pres-*.mp4` | « Le brodé, de tout près », page MB Brodé | 576 x 1024 ou plus, 3 à 5 s |
+| `films/vert.mp4`, `blanc.mp4`... | « MB en mouvement » et le défilé, sans le son | 480 x 854, 5 s |
+| `films/film-vert.mp4`... | La même vidéo en grand, avec le son, quand on la touche | 576 x 1024, 25 s |
+| `evenement/prune-1.jpg`, `bleu-2.jpg`... | « Du début à la fin, c'est MB » (la cliente du moment) et la fin du catalogue des brodés | 900 x 1600, plus une copie `-m.jpg` en 560 x 996 |
 | `wousoulan/senteur-1.jpg` à `senteur-3.jpg` | Les produits | 900 x 1200 |
-| `clientes/cliente-1.jpg` à `cliente-26.jpg` | Chic clientes : le mur de l'accueil et la galerie. La couleur de chaque photo se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 de large |
+| `clientes/cliente-1.jpg` à `cliente-26.jpg` | Chic clientes : le mur de l'accueil, la galerie, les brodés, le défilé et les occasions. La couleur de chaque photo se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 de large |
 | `mamibelle/portrait.jpg` | Le grand portrait de la CEO | 1200 x 2000 |
-| `mamibelle/photo-1.jpg` à `photo-3.jpg` | Son histoire | 1000 x 1300 |
+| `mamibelle/photo-3.jpg` | Son histoire, avec deux vidéos de `videos/` | 1000 x 1300 |
 | `mamibelle/trophee.jpg` | Le trophée | 1000 x 1000 |
-| `videos/video-1.mp4` à `video-4.mp4` | « Vu sur TikTok » et défilé (avec leur `.jpg`) | 720 x 1280 |
 
 Gardez chaque vidéo sous 3 Mo pour que le site reste rapide.
 
-Quand toutes les vraies photos sont en place, mettez `provisoire = false` dans
-`src/site.config.ts` : la mention « Photos provisoires » disparaît partout.
+Quand le trophée est rempli, mettez `provisoire = false` dans `src/site.config.ts` :
+la mention « À compléter » disparaît.
 
 ## 3. Changer les textes
 Tout est dans `src/site.config.ts` : slogan, numéro, réseaux, noms des brodés,
@@ -56,12 +56,11 @@ dans `src/lib`.
   toucher : c'est une règle des navigateurs.
 - Si le son de la vidéo est une chanson connue, demandez l'autorisation avant une
   vraie mise en ligne.
-- `medias/brodes`, `accueil/rideau.jpg`, `accueil/tenue.jpg` et `couture` ne servent plus.
+- `medias/brodes`, `medias/couture` et `medias/accueil` ne servent plus.
 - L'image d'aperçu sur WhatsApp est `public/partage.jpg`. Elle marche une fois le site en
   ligne, quand `adresse` est remplie dans `site.config.ts`.
 - Google ne référence pas le site (`robots` dans `src/app/layout.tsx`), car c'est
   un concept non officiel. À enlever si MB l'adopte.
-- Les photos portent la marque de leurs photographes : demandez leur accord et celui des
-  clientes avant une vraie mise en ligne.
-- Vidéo rouge : Tkas Photographie. Polices Marcellus et Jost, licence libre OFL.
+- Chaque vidéo `.mp4` a sa première image à côté, en `.jpg`, avec le même nom.
+- Polices Marcellus et Jost, licence libre OFL.
 - Next.js, Tailwind, GSAP, Lenis.

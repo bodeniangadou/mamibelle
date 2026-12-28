@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import { brodes, site, wa } from "@/site.config";
 
+// Une pastille par couleur : la liste complète des brodés serait trop longue ici.
+const couleurs = [...new Map([...brodes].reverse().map((b) => [b.couleur, b.mini]))].reverse();
+
 /** La cliente prépare sa demande, WhatsApp s'ouvre avec le message écrit. */
 export default function Demande() {
   const [occasion, setOccasion] = useState(site.couture.occasions[0].nom);
@@ -11,7 +14,7 @@ export default function Demande() {
   useEffect(() => setJourMin(new Date().toLocaleDateString("en-CA")), []);
   const [nom, setNom] = useState("");
   const jour = date && new Date(date + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-  const message = `Bonjour MB Couture${nom ? `, je suis ${nom}` : ""}. J’aimerais une tenue sur mesure. Occasion : ${occasion.toLowerCase()}. Brodé : ${brode ? `« ${brode} »` : "à choisir avec vous"}.${jour ? ` Date : ${jour}.` : ""}`;
+  const message = `Bonjour MB Couture${nom ? `, je suis ${nom}` : ""}. J’aimerais une tenue sur mesure. Occasion : ${occasion.toLowerCase()}. Couleur : ${brode ? brode.toLowerCase() : "à choisir avec vous"}.${jour ? ` Date : ${jour}.` : ""}`;
   return (
     <section className="demande" data-sans-wa>
       <h2>Préparez votre demande</h2>
@@ -23,10 +26,10 @@ export default function Demande() {
           ))}
         </fieldset>
         <fieldset>
-          <legend>Dans quel brodé ?</legend>
+          <legend>Dans quelle couleur ?</legend>
           <label className="choix"><input type="radio" name="brode" checked={!brode} onChange={() => setBrode("")} /><span>Je ne sais pas encore</span></label>
-          {brodes.map((b) => (
-            <label key={b.nom} className="choix"><input type="radio" name="brode" checked={brode === b.nom} onChange={() => setBrode(b.nom)} /><span><i style={{ backgroundImage: `url(${b.mini})` }} />{b.nom}</span></label>
+          {couleurs.map(([c, mini]) => (
+            <label key={c} className="choix"><input type="radio" name="brode" checked={brode === c} onChange={() => setBrode(c)} /><span><i style={{ backgroundImage: `url(${mini})` }} />{c}</span></label>
           ))}
         </fieldset>
         <div className="champs">

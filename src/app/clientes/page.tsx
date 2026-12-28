@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Galerie from "@/composants/Galerie";
+import Videos from "@/composants/Videos";
 import { site, wa } from "@/site.config";
 
 export const metadata: Metadata = { title: "Nos chic clientes" };
@@ -17,6 +18,7 @@ export default function PageClientes() {
       <section className="page-corps">
         <Galerie />
       </section>
+      <Videos />
     </>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { brodes, site, wa } from "@/site.config";
+import { brodes as tous, eventail, site, wa } from "@/site.config";
 import { tailles } from "@/lib/photo";
 import { Lien } from "./Cadre";
+
+const brodes = tous.slice(0, eventail);
 
 /** Le nuancier : les brodés s'ouvrent en éventail et passent au centre un par un, tout seuls. */
 export default function Rayon() {
@@ -39,7 +41,7 @@ export default function Rayon() {
           return (
             <button key={x.nom} tabIndex={-1} aria-hidden="true" className={d ? "" : "centre"} onClick={() => d && Math.abs(d) < 4 && choisir(k)}
               style={{ "--d": d, zIndex: 20 - Math.abs(d), opacity: Math.abs(d) > 3 ? 0 : 1 } as React.CSSProperties}>
-              <img {...tailles(x.photos[x.photos.length > 1 ? 1 : 0], "(max-width: 860px) 280px, 340px")} src={x.photos[x.photos.length > 1 ? 1 : 0]} alt="" loading="lazy" draggable={false} />
+              <img {...tailles(x.photos[0], "(max-width: 860px) 280px, 340px")} src={x.photos[0]} alt="" loading="lazy" draggable={false} />
             </button>
           );
         })}
