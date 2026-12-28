@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { brodes as tous, eventail, site, wa } from "@/site.config";
 import { tailles } from "@/lib/photo";
 import { Lien } from "./Cadre";
+import Autriche from "./Autriche";
 
 const brodes = tous.slice(0, eventail);
 
@@ -52,7 +53,7 @@ export default function Rayon() {
             <button key={x.nom} aria-pressed={k === i} aria-label={`Brodé ${x.nom}`} onClick={() => choisir(k)}><span style={{ background: x.teinte }} /></button>
           ))}
         </div>
-        <p className="brode-nom"><b key={b.nom}>{b.nom}</b></p>
+        <p className="brode-nom"><b key={b.nom}>{b.nom}<Autriche /></b></p>
         <div className="actions">
           <a className="bouton" href={wa(site.messages.brode(b.nom))} target="_blank" rel="noopener">Je veux ce brodé</a>
           <Lien className="lien" href="/brode">Tous les brodés</Lien>

@@ -107,15 +107,22 @@ export const site = {
     photo: "Bonjour MB, je vous envoie ma photo en tenue MB pour la galerie des chic clientes.",
   },
 
-  // L'ouverture. La 1re vidéo garde son propre son (l'accroche), puis la musique accompagne toutes les autres.
-  musique: "/medias/films/ouverture-musique.m4a",
-  ouverture: [
-    { video: "/medias/films/ouverture-rouge.mp4", image: "/medias/films/ouverture-rouge.jpg", nom: "Rouge à roses", cadre: "50% 50%", son: true },
-    { video: "/medias/films/ouverture-blanc.mp4", image: "/medias/films/ouverture-blanc.jpg", nom: "Blanc et or", cadre: "50% 30%", son: false },
-    { video: "/medias/films/ouverture-vert.mp4", image: "/medias/films/ouverture-vert.jpg", nom: "Vert émeraude", cadre: "50% 22%", son: false },
-    { video: "/medias/films/ouverture-grenat.mp4", image: "/medias/films/ouverture-grenat.jpg", nom: "Grenat", cadre: "50% 40%", son: false },
-    { video: "/medias/films/ouverture-fuchsia.mp4", image: "/medias/films/ouverture-fuchsia.jpg", nom: "Fuchsia", cadre: "50% 25%", son: false },
-  ],
+  // L'ouverture : cinq dames sans décor ni cadre, toutes dans une seule vidéo, dans l'ordre des noms.
+  // Chacune a le son de sa propre vidéo. Ils sont à la suite dans "sons" : "debut" et "duree" (en secondes) disent où.
+  ouverture: {
+    dames: [
+      { nom: "Rouge à roses", debut: 0, duree: 6.1 },
+      { nom: "Blanc et or", debut: 7.1, duree: 8.5 },
+      { nom: "Vert émeraude", debut: 16.6, duree: 8.5 },
+      { nom: "Grenat", debut: 26.1, duree: 8.5 },
+      { nom: "Fuchsia", debut: 35.6, duree: 8.5 },
+    ],
+    film: "/medias/ouverture/dames.mp4",
+    filmMobile: "/medias/ouverture/dames-mobile.mp4",
+    image: "/medias/ouverture/dames.webp",
+    secours: "/medias/ouverture/secours.webp",
+    sons: "/medias/ouverture/sons.m4a",
+  },
 
   // Un seul événement, toutes les tenues dans l'ordre. La plus récente passe en premier. "fond" est la couleur derrière les photos.
   evenement: {

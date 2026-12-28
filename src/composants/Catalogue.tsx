@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { brodes, site, wa, type Brode } from "@/site.config";
 import { tailles } from "@/lib/photo";
 import Vue from "./Vue";
+import Autriche from "./Autriche";
 
 /** Tous les brodés, portés, avec filtre par couleur. Les photos changent toutes seules. */
 export default function Catalogue() {
@@ -37,7 +38,7 @@ export default function Catalogue() {
               {x.photos[1] && <img className="porte" {...tailles(x.photos[1], "(max-width: 860px) 46vw, 31vw")} src={x.photos[1]} alt="" loading="lazy" />}
             </span>
             <span className="coupon-nom">{x.nom}</span>
-            <span className="coupon-marque">{[x.marque, x.type].filter(Boolean).join(", ")}</span>
+            <span className="coupon-marque">{[x.marque, x.type].filter(Boolean).join(", ")}<Autriche /></span>
           </button>
         ))}
       </div>
@@ -46,6 +47,7 @@ export default function Catalogue() {
         <div className="fiche-texte">
           <button className="fermer" onClick={() => boite.current?.close()}>Fermer</button>
           <h2>{fiche.nom}</h2>
+          <Autriche />
           {(fiche.marque || fiche.type) && <p>{[fiche.marque && `Marque ${fiche.marque}`, fiche.type].filter(Boolean).join(", ")}</p>}
           {n > 1 && (
             <div className="fiche-minis" role="group" aria-label="Choisir une photo">
