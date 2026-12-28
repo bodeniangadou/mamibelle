@@ -206,7 +206,7 @@ button { cursor: pointer; }
 /* ---------- Mamibelle ---------- */
 .mamibelle { padding-top: 72px; position: relative; display: grid; grid-template-columns: auto 1fr; overflow: clip; }
 /* La photo se voit toujours en entier, jamais coupée */
-.mamibelle figure { height: max(100svh - 72px, 600px); aspect-ratio: 900 / 1638; }
+.mamibelle figure { height: max(100svh - 72px, 600px); aspect-ratio: 9 / 16; }
 .mamibelle figure img { width: 100%; height: 100%; object-fit: cover; }
 .mamibelle-texte { align-self: center; padding: 80px var(--marge) 80px clamp(28px, 5vw, 90px); position: relative; z-index: 3; }
 .mamibelle :is(h1, h2) { font-size: clamp(60px, 8.6vw, 156px); margin-left: -0.04em; }
