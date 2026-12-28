@@ -1,7 +1,6 @@
 import Ouverture from "@/composants/Ouverture";
 import Evenement from "@/composants/Evenement";
 import Rayon from "@/composants/Rayon";
-import Tour from "@/composants/Tour";
 import Defile from "@/composants/Defile";
 import Fumee from "@/composants/Fumee";
 import Portrait from "@/composants/Portrait";
@@ -17,7 +16,6 @@ export default function Accueil() {
       <Ouverture />
       <Evenement />
       <Rayon />
-      <Tour />
       <section className="couture">
         <div className="couture-tete">
           <h2>MB Couture</h2>

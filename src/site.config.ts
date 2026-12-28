@@ -135,15 +135,6 @@ export const site = {
     ],
   },
 
-  // La tenue à 360°. Mettez images à 0 pour cacher la section.
-  tour: {
-    titre: "Faites-la tourner",
-    texte: "Devant, derrière, les manches, le tombé : regardez la tenue de tous les côtés avant de choisir.",
-    nom: "Blanc et or, grand volume",
-    dossier: "/medias/tour/",
-    images: 81,
-  },
-
   brode: {
     accueil: "Des brodés de luxe HKG, vus comme ils se portent. Trouvez votre couleur.",
     intro: "Des brodés de luxe, choisis pièce par pièce. Trouvez votre couleur, puis demandez le vôtre.",

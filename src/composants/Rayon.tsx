@@ -31,7 +31,7 @@ export default function Rayon() {
   return (
     <section className={"rayon" + (visible ? " ouvre" : "")} ref={boite} data-sans-wa>
       <div className="rayon-tete">
-        <h2>MB Brodé</h2>
+        <h2>MB Brodé<Autriche /></h2>
         <p>{site.brode.accueil}</p>
       </div>
       <div className="eventail"
@@ -53,7 +53,7 @@ export default function Rayon() {
             <button key={x.nom} aria-pressed={k === i} aria-label={`Brodé ${x.nom}`} onClick={() => choisir(k)}><span style={{ background: x.teinte }} /></button>
           ))}
         </div>
-        <p className="brode-nom"><b key={b.nom}>{b.nom}<Autriche /></b></p>
+        <p className="brode-nom"><b key={b.nom}>{b.nom}</b></p>
         <div className="actions">
           <a className="bouton" href={wa(site.messages.brode(b.nom))} target="_blank" rel="noopener">Je veux ce brodé</a>
           <Lien className="lien" href="/brode">Tous les brodés</Lien>

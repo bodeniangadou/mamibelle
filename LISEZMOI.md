@@ -18,7 +18,6 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 | `films/pres-*.mp4` | « Le brodé, de tout près », page MB Brodé | 576 x 1024 ou plus, 3 à 5 s |
 | `films/vert.mp4`, `blanc.mp4`... | « MB en mouvement » et le défilé, sans le son | 480 x 854, 5 s |
 | `films/film-vert.mp4`... | La même vidéo en grand, avec le son, quand on la touche | 576 x 1024, 25 s |
-| `tour/tour-1.webp` à `tour-81.webp` | « Faites-la tourner », la tenue à 360° : les images d'une vidéo où la personne fait un tour complet | 504 x 896 |
 | `evenement/prune-1.jpg`, `bleu-2.jpg`... | « Du début à la fin, c'est MB » (la cliente du moment) et la fin du catalogue des brodés | 900 x 1600, plus une copie `-m.jpg` en 560 x 996 |
 | `wousoulan/senteur-1.jpg` à `senteur-3.jpg` | Les produits | 900 x 1200 |
 | `clientes/cliente-1.jpg` à `cliente-26.jpg` | Chic clientes : le mur de l'accueil, la galerie, les brodés, le défilé et les occasions. La couleur de chaque photo se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 de large |
@@ -48,7 +47,7 @@ En haut de `src/app/globals.css` (thème jour, puis thème nuit).
 | Contact | `src/app/contact/page.tsx` |
 
 Les morceaux de page sont dans `src/composants`, les effets 3D et la fumée
-dans `src/lib`. Le drapeau « Autriche » à côté des noms est dans `src/composants/Autriche.tsx`.
+dans `src/lib`. Le drapeau « Autriche », à côté du titre « MB Brodé » de l'accueil, est dans `src/composants/Autriche.tsx`.
 
 ## À savoir
 - Le son de l'ouverture part tout seul si le navigateur l'autorise, sinon au premier

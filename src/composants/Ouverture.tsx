@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { site, wa } from "@/site.config";
 import { FIL, RUBAN } from "@/lib/logo";
 import { jouer } from "@/lib/video";
-import Autriche from "./Autriche";
 import { Lien } from "./Cadre";
 
 // Si la personne coupe le son, on s'en souvient quand elle revient sur l'accueil.
@@ -133,7 +132,7 @@ export default function Ouverture() {
           {site.ouverture.map((o, i) => (
             <button key={o.video} className={"volet" + (i === actif ? " actif" : "")} data-d={Math.abs(place(i))} style={{ "--i": i, "--cote": Math.sign(place(i)) } as React.CSSProperties} onClick={() => { if (!glisse.current) aller(i); }} aria-label={`Voir la tenue ${o.nom}`} aria-pressed={i === actif}>
               <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={o.image} muted playsInline loop preload={i === 0 || charge ? "auto" : "none"} onCanPlayThrough={i ? undefined : () => setCharge(true)} onTimeUpdate={(e) => e.currentTarget.parentElement!.style.setProperty("--t", String(e.currentTarget.currentTime / (e.currentTarget.duration || 1)))} style={{ objectPosition: o.cadre }} />
-              <span>{o.nom}<Autriche /></span>
+              <span>{o.nom}</span>
               <i className="avance" />
             </button>
           ))}

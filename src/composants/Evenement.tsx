@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { site, wa } from "@/site.config";
 import Vue from "./Vue";
-import Autriche from "./Autriche";
 
 const TEMPS = 2300; // chaque photo reste 2,3 s
 const MESURES = 3; // et chaque tenue, 3 temps
@@ -46,7 +45,7 @@ export default function Evenement() {
         <p className="ev-moment">{moment}</p>
         <h2>{titre}</h2>
         <p>{texte}</p>
-        <p className="ev-nom" key={tenue.nom}>{tenue.nom}<Autriche /></p>
+        <p className="ev-nom" key={tenue.nom}>{tenue.nom}</p>
         <a className="bouton clair" href={wa(site.messages.tenue(tenue.nom))} target="_blank" rel="noopener">Je veux cette tenue</a>
       </div>
       <div className="ev-scene"

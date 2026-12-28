@@ -87,10 +87,9 @@ button { cursor: pointer; }
 .wa-fixe { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; width: 58px; height: 58px; display: grid; place-items: center; background: #ddae45; color: #0b0a09; transform: translateY(120px); transition: transform 0.6s var(--doux-mvt); }
 .wa-fixe.la { transform: none; }
 
-/* L'origine, à côté du nom de chaque brodé */
-.autriche { display: inline-flex; align-items: center; gap: 8px; margin-left: 14px; font: 400 16px/1.2 var(--corps); vertical-align: middle; white-space: nowrap; }
+/* L'origine des brodés, une seule fois, à côté du titre « MB Brodé » */
+.autriche { letter-spacing: 0; display: inline-flex; align-items: center; gap: 8px; margin-left: 14px; font: 400 16px/1.2 var(--corps); vertical-align: middle; white-space: nowrap; }
 .autriche i { width: 24px; height: 16px; background: linear-gradient(#c8102e 33.4%, #fff 33.4% 66.7%, #c8102e 66.7%); box-shadow: 0 0 0 1px #0b0a0926; }
-.coupon-marque .autriche:first-child, .fiche-texte > .autriche { margin-left: 0; }
 
 /* ---------- Ouverture ---------- */
 .ouverture { position: relative; height: 100svh; min-height: 620px; display: grid; grid-template-columns: 41% 1fr; overflow: clip; }
@@ -133,21 +132,6 @@ button { cursor: pointer; }
 .son { display: inline-flex; align-items: center; gap: 12px; position: absolute; z-index: 4; right: 20px; bottom: 20px; min-height: 48px; padding: 0 18px; background: #0b0a09cc; color: #f7f5f1; font-size: 16px; }
 .son.coupe::after { content: ""; position: absolute; inset: 0; border: 2px solid #ddae45; pointer-events: none; animation: appel 1.8s ease-out 2.4s infinite backwards; }
 @keyframes appel { from { opacity: 1; } to { opacity: 0; transform: scale(1.16, 1.5); } }
-
-/* ---------- La tenue à 360° ---------- */
-.tour { display: grid; grid-template-columns: 42fr 58fr; align-items: center; min-height: calc(100svh - 72px); background: #0b0a09; color: #f7f5f1; overflow: clip; }
-.tour-texte { padding: 60px 0 60px var(--marge); position: relative; z-index: 2; }
-.tour-texte h2 { font-size: clamp(46px, 6.6vw, 124px); }
-.tour-texte p { max-width: 22em; margin: 26px 0 34px; }
-.tour-scene { --h: min(100svh - 110px, 62vw); position: relative; height: calc(100svh - 72px); min-height: 520px; display: grid; place-items: center; touch-action: pan-y; user-select: none; cursor: grab; perspective: 900px; }
-.tour-scene.tient { cursor: grabbing; }
-.tour canvas { height: var(--h); aspect-ratio: 9 / 16; opacity: 0; transition: opacity 1.4s; -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, #0000 100%); mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, #0000 100%); }
-.tour .prete canvas { opacity: 1; }
-.tour-socle { position: absolute; left: 50%; bottom: calc((100% - var(--h)) / 2 - var(--h) * 0.3); width: calc(var(--h) * 0.86); height: calc(var(--h) * 0.86); margin-left: calc(var(--h) * -0.43); transform: rotateX(76deg) rotateZ(var(--a, 0deg)); overflow: visible; }
-.tour-geste { position: absolute; bottom: 22px; display: flex; align-items: center; gap: 12px; padding: 8px 18px; background: #0b0a09b3; pointer-events: none; transition: opacity 0.4s; }
-.tour-geste i { width: 26px; height: 10px; border: solid #ddae45; border-width: 0 0 2px; border-radius: 0 0 50% 50%; animation: geste 1.8s ease-in-out infinite alternate; }
-.tient .tour-geste { opacity: 0; }
-@keyframes geste { from { transform: translateX(-6px) rotate(8deg); } to { transform: translateX(6px) rotate(-8deg); } }
 
 /* ---------- L'événement : du début à la fin en MB ---------- */
 @property --ton { syntax: "<color>"; inherits: true; initial-value: #35091f; }
@@ -424,10 +408,6 @@ dialog::backdrop { background: #0b0a09d9; }
   .ev-texte .ev-nom { margin: 0.35em 0 0.5em; font-size: clamp(22px, 6.2vw, 30px); max-width: 68vw; }
   .ev-fil button { flex: 1 1 0; }
 
-  .tour { grid-template-columns: 1fr; min-height: 0; padding-bottom: 30px; }
-  .tour-texte { padding: 70px var(--marge) 0; }
-  .tour-texte p { margin: 16px 0 22px; }
-  .tour-scene { --h: min(74svh, 165vw); height: calc(var(--h) + 60px); min-height: 0; margin-top: 10px; }
   .eventail { --h: min(60svh, 118vw); }
   .eventail button { transform: translateX(-50%) translateX(calc(var(--d) * 9vw)) rotate(calc(var(--d) * 8deg)) scale(0.9); }
   .rayon-pied { grid-template-columns: 1fr; justify-items: center; }
