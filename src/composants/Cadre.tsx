@@ -7,7 +7,7 @@ import Lenis from "lenis";
 import Entete from "./Entete";
 import Pied from "./Pied";
 import Logo from "./Logo";
-import { Ourlet } from "./Intro";
+import Ourlet from "./Ourlet";
 
 const teintes: Record<string, string> = {
   "/": "#0b0a09", "/brode": "#12999a", "/couture": "#a5161f", "/wousoulan": "#0b0a09",

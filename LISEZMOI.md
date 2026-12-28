@@ -55,7 +55,8 @@ Les morceaux de page sont dans `src/composants`, les effets 3D et la fumée
 dans `src/lib`.
 
 ## À savoir
-- Le son ne part qu'après un appui sur « Entrer » : c'est une règle des navigateurs.
+- Le son de l'ouverture part tout seul si le navigateur l'autorise, sinon au premier
+  toucher : c'est une règle des navigateurs.
 - Si le son de la vidéo est une chanson connue, demandez l'autorisation avant une
   vraie mise en ligne.
 - Google ne référence pas le site (`robots` dans `src/app/layout.tsx`), car c'est

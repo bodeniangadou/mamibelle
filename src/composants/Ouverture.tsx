@@ -1,71 +1,101 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site, wa } from "@/site.config";
 import { FIL, RUBAN } from "@/lib/logo";
 import { jouer } from "@/lib/video";
-import Intro from "./Intro";
 import { Lien } from "./Cadre";
 
-/** L'accroche : la vidéo rouge joue en premier, avec le son, puis les autres suivent. */
+// Si la personne coupe le son, on s'en souvient quand elle revient sur l'accueil.
+let sonRefuse = false;
+
+/** L'accroche : on arrive directement sur les vidéos, qui s'ouvrent comme des pans de tissu.
+    Le son part tout de suite si le navigateur l'autorise, sinon au premier toucher. */
 export default function Ouverture() {
   const [actif, setActif] = useState(0);
   const [son, setSon] = useState(false);
-  const [entree, setEntree] = useState(false);
+  const veutSon = useRef(!sonRefuse);
+  const courant = useRef(0);
+  courant.current = actif;
   const films = useRef<(HTMLVideoElement | null)[]>([]);
+  const section = useRef<HTMLElement>(null);
+  const visible = useRef(true);
   const n = site.ouverture.length;
 
-  // Appelé pendant le toucher sur « Entrer » : la vidéo a le droit de démarrer avec le son.
-  const entrer = useCallback((avecSon: boolean) => {
-    setSon(avecSon);
-    setEntree(true);
-    const v = films.current[0];
-    if (v) { v.currentTime = 0; jouer(v, avecSon && site.ouverture[0].son); }
-    // On réveille aussi les autres, pour qu'elles ne restent pas figées plus tard.
-    films.current.slice(1).forEach((x) => { if (x) { jouer(x); setTimeout(() => x.pause(), 60); } });
-  }, []);
+  const lancer = (i: number) => {
+    const v = films.current[i];
+    if (!v) return;
+    v.currentTime = 0;
+    const avecSon = veutSon.current && visible.current && site.ouverture[i].son;
+    jouer(v, avecSon).then((ok) => { if (avecSon) setSon(ok); });
+  };
 
-  const premier = useRef(true);
   useEffect(() => {
-    if (!entree) return;
-    if (premier.current) premier.current = false;
-    else films.current.forEach((v, i) => {
-      if (!v) return;
-      if (i === actif) { v.currentTime = 0; jouer(v, son && site.ouverture[i].son); }
-      else v.pause();
-    });
+    films.current.forEach((v, i) => { if (v && i !== actif) v.pause(); });
+    lancer(actif);
     // Secours : si une vidéo ne finit jamais, on passe quand même à la suivante.
     const t = setTimeout(() => setActif((a) => (a + 1) % n), 9000);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actif, entree]);
+  }, [actif]);
 
-  // Pas de son quand on a quitté l'ouverture.
-  const section = useRef<HTMLElement>(null);
+  // Le premier toucher, n'importe où sur l'ouverture, met le son.
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) films.current.forEach((v) => v && (v.muted = true)); });
+    const types = ["click", "keydown"];
+    const fin = () => types.forEach((t) => removeEventListener(t, toucher));
+    const toucher = (e: Event) => {
+      const cible = e.target as Element | null;
+      if (!veutSon.current || cible?.closest?.(".son")) return fin(); // le bouton s'en occupe
+      if (!visible.current || cible?.closest?.("a")) return;
+      fin();
+      const v = films.current[0];
+      if (courant.current === 0 && v) jouer(v, true).then(setSon);
+      else { setSon(true); if (!cible?.closest?.("button")) setActif(0); }
+    };
+    types.forEach((t) => addEventListener(t, toucher));
+    return fin;
+  }, []);
+
+  // Le son se tait quand on quitte l'ouverture, et revient avec elle.
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      visible.current = e.isIntersecting;
+      const v = films.current[courant.current];
+      if (!e.isIntersecting) films.current.forEach((x) => x && (x.muted = true));
+      else if (v && sonActif.current && site.ouverture[courant.current].son) v.muted = false;
+    });
     io.observe(section.current!);
     return () => io.disconnect();
   }, []);
+  const sonActif = useRef(false);
+  sonActif.current = son;
 
   const basculer = () => {
     const suivant = !son;
+    veutSon.current = suivant;
+    sonRefuse = !suivant;
     setSon(suivant);
-    if (suivant) {
-      const v = films.current[0];
-      if (actif !== 0) setActif(0);
-      else if (v) { v.currentTime = 0; jouer(v, true); }
-    } else films.current.forEach((v) => v && (v.muted = true));
+    if (!suivant) films.current.forEach((v) => v && (v.muted = true));
+    else if (actif !== 0) setActif(0);
+    else lancer(0);
+  };
+
+  // Les images suivent légèrement la souris.
+  const bouger = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const s = section.current!;
+    s.style.setProperty("--px", (e.clientX / innerWidth - 0.5).toFixed(3));
+    s.style.setProperty("--py", (e.clientY / innerHeight - 0.5).toFixed(3));
   };
 
   return (
     <>
-      <Intro entrer={entrer} />
-      <section className="ouverture" ref={section}>
+      <section className="ouverture" ref={section} onPointerMove={bouger}>
         <div className="volets">
           {site.ouverture.map((o, i) => (
-            <button key={o.video} className={"volet" + (i === actif ? " actif" : "")} onClick={() => setActif(i)} aria-label={`Voir la tenue ${o.nom}`} aria-pressed={i === actif}>
-              <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={o.image} muted playsInline preload="auto" onEnded={() => i === actif && setActif((i + 1) % n)} style={{ objectPosition: o.cadre }} />
+            <button key={o.video} className={"volet" + (i === actif ? " actif" : "")} style={{ "--i": i } as React.CSSProperties} onClick={() => setActif(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setActif(i)} aria-label={`Voir la tenue ${o.nom}`} aria-pressed={i === actif}>
+              <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={o.image} muted playsInline preload={i ? "metadata" : "auto"} onTimeUpdate={(e) => e.currentTarget.parentElement!.style.setProperty("--t", String(e.currentTarget.currentTime / (e.currentTarget.duration || 1)))} onEnded={() => i === actif && setActif((i + 1) % n)} style={{ objectPosition: o.cadre }} />
               <span>{o.nom}</span>
+              <i className="avance" />
             </button>
           ))}
         </div>
@@ -77,7 +107,7 @@ export default function Ouverture() {
           </defs>
           <path d={RUBAN} fill="url(#or-fixe)" mask="url(#m-ouv)" />
         </svg>
-        <button className="son" onClick={basculer} aria-pressed={son}>{son ? "Couper le son" : "Mettre le son"}</button>
+        <button className="son" onClick={basculer} aria-pressed={son}><i className={"ondes" + (son ? " jouent" : "")} aria-hidden="true"><b /><b /><b /><b /></i>{son ? "Couper le son" : "Mettre le son"}</button>
         <div className="ouverture-texte">
           <h1>
             {site.slogan.map((l) => (
