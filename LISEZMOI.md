@@ -45,9 +45,26 @@ En haut de `src/app/globals.css` (thème jour, puis thème nuit).
 | Chic clientes | `src/app/clientes/page.tsx` |
 | Mamibelle | `src/app/mamibelle/page.tsx` |
 | Contact | `src/app/contact/page.tsx` |
+| Disponible maintenant | `src/app/disponible/page.tsx` |
+| Mes arrivages (page privée) | `src/app/gestion/page.tsx` |
 
 Les morceaux de page sont dans `src/composants`, les effets 3D et la fumée
 dans `src/lib`. Le drapeau « Autriche », à côté du titre « MB Brodé » de l'accueil, est dans `src/composants/Autriche.tsx`.
+
+## 6. « Disponible maintenant » : la page privée de Mamibelle
+Adresse : **/gestion** à la fin de l'adresse du site. Elle n'est dans aucun menu et demande un mot de passe.
+On y ajoute des photos depuis le téléphone, avec un nom et un prix si on veut, puis on choisit :
+**Nouveau**, **Disponible** ou **Vendu** (la photo quitte le site mais reste dans la page privée).
+Tant qu'il n'y a aucune photo, la section n'apparaît pas sur l'accueil.
+
+À brancher une seule fois, si le site est chez Vercel :
+1. Projet > **Storage** > créer un **Blob**, en accès **Public**, et le relier au projet.
+2. Projet > **Settings > Environment Variables** : ajouter `MOT_DE_PASSE`, 10 caractères au moins.
+3. Projet > **Deployments** > **Redeploy**.
+
+Sur l'ordinateur, le mot de passe est dans `.env.local` et les photos vont dans `donnees/`. Ces deux-là
+ne partent pas sur GitHub : les photos d'essai de l'ordinateur ne vont donc pas sur le site en ligne.
+Pour changer le mot de passe, changer `MOT_DE_PASSE` puis redéployer : tous les téléphones sont déconnectés.
 
 ## À savoir
 - Le son de l'ouverture part tout seul si le navigateur l'autorise, sinon au premier

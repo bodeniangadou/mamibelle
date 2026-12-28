@@ -11,7 +11,7 @@ import Ourlet from "./Ourlet";
 
 const teintes: Record<string, string> = {
   "/": "#0b0a09", "/brode": "#12999a", "/couture": "#a5161f", "/wousoulan": "#0b0a09",
-  "/clientes": "#8a4a22", "/mamibelle": "#163328", "/contact": "#0b0a09",
+  "/clientes": "#8a4a22", "/mamibelle": "#163328", "/contact": "#0b0a09", "/disponible": "#163328",
 };
 
 const Aller = createContext<(href: string) => void>(() => {});

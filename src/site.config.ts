@@ -94,11 +94,19 @@ export const site = {
     { nom: "Instagram", compte: "@mb_mamibelle", lien: "https://www.instagram.com/mb_mamibelle/" },
   ],
 
+  // « Disponible maintenant ». Les photos s'ajoutent depuis la page /gestion, pas ici.
+  arrivages: {
+    intro: "Les pièces à prendre tout de suite chez MB. Touchez une photo pour la demander sur WhatsApp.",
+    vide: "Les prochains arrivages seront bientôt ici. Écrivez-nous pour savoir ce qu’il y a en ce moment.",
+  },
+
   // Messages WhatsApp déjà écrits
   messages: {
     general: "Bonjour MB, je viens de voir votre site. J’aimerais avoir des informations.",
     brode: (nom: string) => `Bonjour MB, je suis intéressée par le brodé « ${nom} ». Est-il disponible ?`,
     coudre: (nom: string) => `Bonjour MB Couture, j’aimerais faire coudre une tenue dans le brodé « ${nom} ».`,
+    arrivages: "Bonjour MB, quels sont vos nouveaux arrivages ?",
+    arrivage: (nom: string, photo: string) => `Bonjour MB, je veux ${nom ? `« ${nom} »` : "une pièce"} vue dans « Disponible maintenant ». Est-ce encore disponible ?${photo ? ` ${photo}` : ""}`,
     couture: "Bonjour MB Couture, j’aimerais prendre rendez-vous pour une tenue sur mesure.",
     tenue: (nom: string) => `Bonjour MB, j’ai vu la tenue « ${nom} » sur votre site. J’aimerais la même pour mon événement.`,
     wousoulan: "Bonjour MB Wousoulan, j’aimerais commander. Quelles senteurs avez-vous ?",

@@ -8,13 +8,27 @@ import Trophee from "@/composants/Trophee";
 import Mur from "@/composants/Mur";
 import Videos from "@/composants/Videos";
 import { Lien } from "@/composants/Cadre";
+import Arrivages from "@/composants/Arrivages";
+import { piecesVisibles } from "@/lib/arrivages";
 import { site, wa } from "@/site.config";
 
-export default function Accueil() {
+export const revalidate = 3600; // et tout de suite après chaque changement dans /gestion
+
+export default async function Accueil() {
+  const pieces = await piecesVisibles();
   return (
     <>
       <Ouverture />
       <Evenement />
+      {pieces.length > 0 && (
+        <section className="dispo" data-sans-wa>
+          <div className="clientes-tete">
+            <h2>Disponible maintenant</h2>
+            <Lien className="lien" href="/disponible">Tout voir</Lien>
+          </div>
+          <Arrivages pieces={pieces.slice(0, 6)} />
+        </section>
+      )}
       <Rayon />
       <section className="couture">
         <div className="couture-tete">

@@ -7,6 +7,7 @@ import { Lien } from "./Cadre";
 import { IconeWhatsApp } from "./Icones";
 
 const liens = [
+  ["/disponible", "Disponible"],
   ["/brode", "Brodé"],
   ["/couture", "Couture"],
   ["/wousoulan", "Wousoulan"],
