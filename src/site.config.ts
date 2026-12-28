@@ -115,17 +115,17 @@ export const site = {
     { video: "/medias/films/ouverture-grenat.mp4", image: "/medias/films/ouverture-grenat.jpg", nom: "Grenat", cadre: "50% 40%", son: false },
   ],
 
-  // Un seul événement, toutes les tenues dans l'ordre. "fond" est la couleur derrière les photos.
+  // Un seul événement, toutes les tenues dans l'ordre. La plus récente passe en premier. "fond" est la couleur derrière les photos.
   evenement: {
     moment: "La cliente du moment",
     titre: "Du début à la fin, c’est MB.",
     texte: "Un seul événement, plusieurs tenues, et un seul choix pour toutes.",
     tenues: [
+      { nom: "Blanc et franges d’or", fond: "#3a2008", ...serie("franges", 5) },
       { nom: "Prune et noir", fond: "#35091f", ...serie("prune", 5) },
       { nom: "Vert émeraude", fond: "#0a3533", ...serie("emeraude", 5) },
       { nom: "Blanc et or", fond: "#40290a", ...serie("blanc", 9) },
       { nom: "Bleu nuit", fond: "#0d1535", ...serie("bleu", 5) },
-      { nom: "Blanc et franges d’or", fond: "#3a2008", ...serie("franges", 5) },
       { nom: "Grenat et or", fond: "#430a16", ...serie("grenat", 4) },
       { nom: "Noir", fond: "#151210", ...serie("noir", 3) },
       { nom: "Gris à fleurs", fond: "#2d302b", ...serie("fleurs", 3) },
