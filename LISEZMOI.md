@@ -13,8 +13,8 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 
 | Fichier | Où on le voit | Taille conseillée |
 |---|---|---|
-| `ouverture/dames.mp4`, `dames-mobile.mp4` | L'accroche : les cinq dames sans décor, toutes dans la même vidéo (images en haut, découpe en bas). Pour en changer une, il faut refaire le détourage | 2000 x 1408 et 1500 x 1056, 6 s |
-| `ouverture/sons.m4a` | Les sons des cinq dames, à la suite. `debut` et `duree` se règlent dans `site.config.ts` | 45 s |
+| `films/ouverture-rouge.mp4`, `ouverture-blanc.mp4`... | L'ouverture : 5 vidéos | 576 x 1024 ou plus, 4 à 6 s |
+| `ouverture/sons.m4a` | Les sons des 5 vidéos, à la suite. `debut` et `duree` se règlent dans `site.config.ts` | 45 s |
 | `films/pres-*.mp4` | « Le brodé, de tout près », page MB Brodé | 576 x 1024 ou plus, 3 à 5 s |
 | `films/vert.mp4`, `blanc.mp4`... | « MB en mouvement » et le défilé, sans le son | 480 x 854, 5 s |
 | `films/film-vert.mp4`... | La même vidéo en grand, avec le son, quand on la touche | 576 x 1024, 25 s |
