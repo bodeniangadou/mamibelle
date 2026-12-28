@@ -1,70 +1,58 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { brodes, site, wa } from "@/site.config";
+import { tailles } from "@/lib/photo";
 import { Lien } from "./Cadre";
-import type { Scene } from "@/lib/brodes3d";
 
-/** Le rayon : des brodés suspendus qui bougent avec la souris ou le doigt. */
-const rang = brodes.slice(0, 5); // les 5 premiers brodés de site.config.ts
-
+/** Le nuancier : les brodés s'ouvrent en éventail et passent au centre un par un, tout seuls. */
 export default function Rayon() {
-  const [actif, setActif] = useState(2);
-  const [secours, setSecours] = useState(false);
-  const toile = useRef<HTMLCanvasElement>(null);
-  const scene = useRef<Scene | null>(null);
-  const v = rang[actif];
+  const [i, setI] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [pause, setPause] = useState(false);
+  const boite = useRef<HTMLElement>(null);
+  const x0 = useRef<number | null>(null);
+  const n = brodes.length, b = brodes[i];
+  const choisir = (k: number) => { setI((k + n) % n); setPause(true); };
 
   useEffect(() => {
-    let mort = false;
-    const obs = new IntersectionObserver(
-      async ([e]) => {
-        if (!e.isIntersecting) return;
-        obs.disconnect();
-        try {
-          const { creerBrodes } = await import("@/lib/brodes3d");
-          if (mort) return;
-          scene.current = creerBrodes(toile.current!, rang.map((x) => x.image), setActif);
-          scene.current.choisir(2);
-        } catch {
-          setSecours(true);
-        }
-      },
-      { rootMargin: "600px" }
-    );
-    obs.observe(toile.current!);
-    return () => {
-      mort = true;
-      obs.disconnect();
-      scene.current?.detruire();
-    };
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+    io.observe(boite.current!);
+    return () => io.disconnect();
   }, []);
-
-  const choisir = (i: number) => {
-    setActif(i);
-    scene.current?.choisir(i);
-  };
+  useEffect(() => {
+    if (!visible || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => { setPause(false); setI((k) => (k + 1) % n); }, pause ? 7000 : 2800);
+    return () => clearTimeout(t);
+  }, [i, visible, pause, n]);
 
   return (
-    <section className="rayon">
+    <section className={"rayon" + (visible ? " ouvre" : "")} ref={boite} data-sans-wa>
       <div className="rayon-tete">
         <h2>MB Brodé</h2>
-        <p>Des brodés de luxe HKG. Passez la main dessus, choisissez le vôtre.</p>
+        <p>{site.brode.accueil}</p>
       </div>
-      <div className="rayon-scene">
-        <canvas ref={toile} aria-hidden="true" hidden={secours} />
-        {secours && <img src={v.image} alt={`Brodé ${v.nom}`} />}
+      <div className="eventail"
+        onPointerDown={(e) => { x0.current = e.clientX; }}
+        onPointerUp={(e) => { const d = e.clientX - (x0.current ?? e.clientX); x0.current = null; if (Math.abs(d) > 40) choisir(i - Math.sign(d)); }}>
+        {brodes.map((x, k) => {
+          const d = ((k - i + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
+          return (
+            <button key={x.nom} tabIndex={-1} aria-hidden="true" className={d ? "" : "centre"} onClick={() => d && Math.abs(d) < 4 && choisir(k)}
+              style={{ "--d": d, zIndex: 20 - Math.abs(d), opacity: Math.abs(d) > 3 ? 0 : 1 } as React.CSSProperties}>
+              <img {...tailles(x.photos[x.photos.length > 1 ? 1 : 0], "(max-width: 860px) 280px, 340px")} src={x.photos[x.photos.length > 1 ? 1 : 0]} alt="" loading="lazy" draggable={false} />
+            </button>
+          );
+        })}
       </div>
       <div className="rayon-pied">
         <div className="teintes" role="group" aria-label="Choisir un brodé">
-          {rang.map((x, i) => (
-            <button key={x.nom} aria-pressed={i === actif} aria-label={`Brodé ${x.nom}`} onClick={() => choisir(i)}>
-              <span style={{ background: x.teinte }} />
-            </button>
+          {brodes.map((x, k) => (
+            <button key={x.nom} aria-pressed={k === i} aria-label={`Brodé ${x.nom}`} onClick={() => choisir(k)}><span style={{ background: x.teinte }} /></button>
           ))}
         </div>
-        <p className="brode-nom" aria-live="polite">{v.nom}</p>
+        <p className="brode-nom"><b key={b.nom}>{b.nom}</b></p>
         <div className="actions">
-          <a className="bouton" href={wa(site.messages.brode(v.nom))} target="_blank" rel="noopener">Je veux ce brodé</a>
+          <a className="bouton" href={wa(site.messages.brode(b.nom))} target="_blank" rel="noopener">Je veux ce brodé</a>
           <Lien className="lien" href="/brode">Tous les brodés</Lien>
         </div>
       </div>

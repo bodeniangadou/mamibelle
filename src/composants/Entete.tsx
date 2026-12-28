@@ -27,11 +27,14 @@ export default function Entete() {
     const f = () => {
       setBas(scrollY > innerHeight * 0.6);
       const pied = document.getElementById("contact");
-      setFin(!!pied && pied.getBoundingClientRect().top < innerHeight * 0.7);
+      // Le bouton flottant s'efface là où il y a déjà un bouton WhatsApp ou un formulaire.
+      const gene = [...document.querySelectorAll("[data-sans-wa]")].some((x) => { const r = x.getBoundingClientRect(); return r.top < innerHeight - 60 && r.bottom > innerHeight - 90; });
+      setFin(gene || !!pied && pied.getBoundingClientRect().top < innerHeight * 0.7);
     };
+    f();
     addEventListener("scroll", f, { passive: true });
     return () => removeEventListener("scroll", f);
-  }, []);
+  }, [chemin]);
 
   const changer = (e: React.MouseEvent) => {
     const racine = document.documentElement;

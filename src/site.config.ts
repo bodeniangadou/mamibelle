@@ -11,37 +11,40 @@ export const provisoire = true;
 
 export type Brode = {
   nom: string; // écrit sur la fiche et dans le message WhatsApp
-  image: string; // le tissu, en gros plan
-  porte: string; // le même brodé, porté ("" si pas de photo)
+  photos: string[]; // le brodé porté, en entier. La 1re et la 2e se voient en premier
+  mini: string; // la petite image
   couleur: string; // sert au filtre par couleur
   teinte: string; // la pastille de couleur
-  marque: string; // ex. "HKG"
+  marque: string; // ex. "HKG" ("" si vous ne savez pas)
   type: string; // ex. "Voile" ("" si vous ne savez pas)
 };
 
-const b = "/medias/brodes/";
-const c = "/medias/couture/";
-export const brodes: Brode[] = [
-  { nom: "Fuchsia", image: b + "brode-1.jpg", porte: c + "tenue-3.jpg", couleur: "Rose", teinte: "#b0128c", marque: "HKG", type: "" },
-  { nom: "Cuivre ajouré", image: b + "brode-2.jpg", porte: c + "tenue-2.jpg", couleur: "Marron", teinte: "#8a4a22", marque: "HKG", type: "" },
-  { nom: "Turquoise à volutes", image: b + "brode-3.jpg", porte: c + "tenue-8.jpg", couleur: "Bleu", teinte: "#12999a", marque: "HKG", type: "" },
-  { nom: "Rouge à roses", image: b + "brode-4.jpg", porte: c + "tenue-1.jpg", couleur: "Rouge", teinte: "#a5161f", marque: "HKG", type: "" },
-  { nom: "Vert nuit", image: b + "brode-5.jpg", porte: "/medias/mamibelle/portrait.jpg", couleur: "Vert", teinte: "#163328", marque: "HKG", type: "" },
-  { nom: "Turquoise découpé", image: b + "brode-6.jpg", porte: c + "tenue-8.jpg", couleur: "Bleu", teinte: "#12999a", marque: "HKG", type: "" },
-  { nom: "Vert nuit, manche", image: b + "brode-7.jpg", porte: "/medias/mamibelle/portrait.jpg", couleur: "Vert", teinte: "#163328", marque: "HKG", type: "" },
-  { nom: "Cuivre grand motif", image: b + "brode-8.jpg", porte: c + "tenue-6.jpg", couleur: "Marron", teinte: "#8a4a22", marque: "HKG", type: "" },
-  { nom: "Rouge fleuri", image: b + "brode-9.jpg", porte: c + "tenue-4.jpg", couleur: "Rouge", teinte: "#a5161f", marque: "HKG", type: "" },
-];
-
-// Les photos d'une tenue : medias/evenement/nom-1.jpg, nom-2.jpg... et nom-mini.jpg
+const e = "/medias/evenement/";
+// Les photos d'une tenue : medias/evenement/nom-1.jpg, nom-2.jpg... (900 x 1600),
+// leur copie légère nom-1-m.jpg... (560 x 996) et nom-mini.jpg (144 x 256)
 const serie = (nom: string, combien: number) => ({
   photos: Array.from({ length: combien }, (_, i) => `/medias/evenement/${nom}-${i + 1}.jpg`),
   mini: `/medias/evenement/${nom}-mini.jpg`,
 });
 
+export const brodes: Brode[] = [
+  { nom: "Prune et noir", ...serie("prune", 5), couleur: "Prune", teinte: "#7a1246", marque: "", type: "" },
+  { nom: "Blanc", ...serie("blanc", 9), couleur: "Blanc", teinte: "#f1ede4", marque: "", type: "" },
+  { nom: "Vert émeraude", ...serie("emeraude", 5), couleur: "Vert", teinte: "#125a58", marque: "", type: "" },
+  { nom: "Grenat", ...serie("grenat", 4), couleur: "Rouge", teinte: "#6d1020", marque: "", type: "" },
+  { nom: "Bleu nuit", ...serie("bleu", 5), couleur: "Bleu", teinte: "#17224f", marque: "", type: "" },
+  { nom: "Turquoise", ...serie("turquoise", 1), couleur: "Bleu", teinte: "#12999a", marque: "HKG", type: "" },
+  { nom: "Noir", ...serie("noir", 3), couleur: "Noir", teinte: "#161413", marque: "", type: "" },
+  { nom: "Vert nuit", ...serie("vertnuit", 1), couleur: "Vert", teinte: "#163328", marque: "HKG", type: "" },
+  { nom: "Gris à fleurs", ...serie("fleurs", 3), couleur: "Gris", teinte: "#7d8388", marque: "", type: "" },
+];
+
 export const site = {
   slogan: ["La référence", "du brodé"],
   accroche: "Brodés de luxe HKG, couture sur mesure et wousoulan, à Bamako.",
+
+  // L'adresse du site une fois en ligne, ex. "https://mb-mamibelle.com". Il la faut pour l'image d'aperçu sur WhatsApp.
+  adresse: "",
 
   telephone: "+223 73 72 74 74",
   whatsapp: "22373727474",
@@ -91,7 +94,8 @@ export const site = {
   },
 
   brode: {
-    intro: "Des brodés de luxe, choisis pièce par pièce. Touchez, agrandissez, puis demandez le vôtre.",
+    accueil: "Des brodés de luxe HKG, vus comme ils se portent. Trouvez votre couleur.",
+    intro: "Des brodés de luxe, choisis pièce par pièce. Trouvez votre couleur, puis demandez le vôtre.",
     reperes: [
       { mot: "HKG", texte: "La marque. Une maison de broderie autrichienne, connue pour ses brodés de luxe." },
       { mot: "Le voile", texte: "Un type de brodé. Il est léger, c’est pour ça qu’on l’appelle voile." },
@@ -102,19 +106,20 @@ export const site = {
     intro: "Vous choisissez le brodé, MB Couture en fait une tenue à vos mesures.",
     // Les tenues du défilé. "video" est facultatif.
     tenues: [
-      { image: c + "tenue-1.jpg", video: "", nom: "Rouge à roses" },
-      { image: c + "tenue-2.jpg", video: "/medias/videos/video-1.mp4", nom: "Cuivre et cape" },
-      { image: c + "tenue-3.jpg", video: "", nom: "Fuchsia drapé" },
-      { image: c + "tenue-7.jpg", video: "/medias/videos/video-3.mp4", nom: "Rouge, la traîne" },
-      { image: c + "tenue-8.jpg", video: "", nom: "Turquoise, grandes manches" },
-      { image: c + "tenue-5.jpg", video: "/medias/videos/video-4.mp4", nom: "Fuchsia, le profil" },
-      { image: c + "tenue-6.jpg", video: "", nom: "Cuivre, le dos" },
+      { image: e + "blanc-3.jpg", video: "", nom: "Blanc et or" },
+      { image: e + "emeraude-3.jpg", video: "", nom: "Vert émeraude" },
+      { image: e + "noir-3.jpg", video: "", nom: "Noir, le tombé" },
+      { image: e + "bleu-4.jpg", video: "", nom: "Bleu nuit" },
+      { image: e + "fleurs-1.jpg", video: "", nom: "Gris à fleurs, la traîne" },
+      { image: e + "grenat-2.jpg", video: "", nom: "Grenat et or" },
+      { image: e + "turquoise-1.jpg", video: "", nom: "Turquoise, grandes manches" },
+      { image: e + "prune-1.jpg", video: "", nom: "Prune et noir" },
     ],
     occasions: [
-      { nom: "Mariage", image: c + "tenue-8.jpg", texte: "Pour la mariée, ses sœurs et ses amies : une tenue qui se voit de loin et se regarde de près." },
-      { nom: "Baptême", image: c + "tenue-3.jpg", texte: "Une coupe élégante et confortable, du matin jusqu’au dernier invité." },
-      { nom: "Fête", image: c + "tenue-2.jpg", texte: "Tabaski, Ramadan ou anniversaire : la tenue neuve que tout le monde attend." },
-      { nom: "Soirée", image: c + "tenue-4.jpg", texte: "Un corsage travaillé, une traîne, et toute la lumière sur vous." },
+      { nom: "Mariage", image: e + "blanc-1.jpg", texte: "Pour la mariée, ses sœurs et ses amies : une tenue qui se voit de loin et se regarde de près." },
+      { nom: "Baptême", image: e + "bleu-1.jpg", texte: "Une coupe élégante et confortable, du matin jusqu’au dernier invité." },
+      { nom: "Fête", image: e + "emeraude-1.jpg", texte: "Tabaski, Ramadan ou anniversaire : la tenue neuve que tout le monde attend." },
+      { nom: "Soirée", image: e + "noir-1.jpg", texte: "Un corsage travaillé, une traîne, et toute la lumière sur vous." },
     ],
     etapes: [
       { nom: "Choisir", texte: "Votre brodé et votre modèle." },

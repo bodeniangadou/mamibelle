@@ -1,6 +1,5 @@
 import Ouverture from "@/composants/Ouverture";
 import Evenement from "@/composants/Evenement";
-import Rideau from "@/composants/Rideau";
 import Rayon from "@/composants/Rayon";
 import Defile from "@/composants/Defile";
 import Fumee from "@/composants/Fumee";
@@ -16,7 +15,6 @@ export default function Accueil() {
     <>
       <Ouverture />
       <Evenement />
-      <Rideau />
       <Rayon />
       <section className="couture">
         <div className="couture-tete">

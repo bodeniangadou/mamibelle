@@ -19,7 +19,7 @@ export default function Portrait({ titre: T = "h2", children }: { titre?: "h1" |
   }, [T]);
   return (
     <section className="mamibelle" ref={s}>
-      <figure><img src={ceo.portrait} alt="Portrait de Mamibelle en brodé vert nuit et bijoux dorés" /></figure>
+      <figure><img loading={T === "h1" ? "eager" : "lazy"} src={ceo.portrait} alt="Portrait de Mamibelle en brodé vert nuit et bijoux dorés" /></figure>
       <div className="mamibelle-texte">
         <T>{ceo.nom}</T>
         <p className="role">{ceo.role}</p>

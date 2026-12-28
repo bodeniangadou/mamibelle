@@ -93,7 +93,7 @@ export default function Ouverture() {
         <div className="volets">
           {site.ouverture.map((o, i) => (
             <button key={o.video} className={"volet" + (i === actif ? " actif" : "")} style={{ "--i": i } as React.CSSProperties} onClick={() => setActif(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setActif(i)} aria-label={`Voir la tenue ${o.nom}`} aria-pressed={i === actif}>
-              <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={o.image} muted playsInline preload={i ? "metadata" : "auto"} onTimeUpdate={(e) => e.currentTarget.parentElement!.style.setProperty("--t", String(e.currentTarget.currentTime / (e.currentTarget.duration || 1)))} onEnded={() => i === actif && setActif((i + 1) % n)} style={{ objectPosition: o.cadre }} />
+              <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={o.image} muted playsInline preload={i ? "none" : "auto"} onTimeUpdate={(e) => e.currentTarget.parentElement!.style.setProperty("--t", String(e.currentTarget.currentTime / (e.currentTarget.duration || 1)))} onEnded={() => i === actif && setActif((i + 1) % n)} style={{ objectPosition: o.cadre }} />
               <span>{o.nom}</span>
               <i className="avance" />
             </button>
