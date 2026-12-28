@@ -33,6 +33,12 @@ export const brodes: Brode[] = [
   { nom: "Rouge fleuri", image: b + "brode-9.jpg", porte: c + "tenue-4.jpg", couleur: "Rouge", teinte: "#a5161f", marque: "HKG", type: "" },
 ];
 
+// Les photos d'une tenue : medias/evenement/nom-1.jpg, nom-2.jpg... et nom-mini.jpg
+const serie = (nom: string, combien: number) => ({
+  photos: Array.from({ length: combien }, (_, i) => `/medias/evenement/${nom}-${i + 1}.jpg`),
+  mini: `/medias/evenement/${nom}-mini.jpg`,
+});
+
 export const site = {
   slogan: ["La référence", "du brodé"],
   accroche: "Brodés de luxe HKG, couture sur mesure et wousoulan, à Bamako.",
@@ -56,6 +62,7 @@ export const site = {
     brode: (nom: string) => `Bonjour MB, je suis intéressée par le brodé « ${nom} ». Est-il disponible ?`,
     coudre: (nom: string) => `Bonjour MB Couture, j’aimerais faire coudre une tenue dans le brodé « ${nom} ».`,
     couture: "Bonjour MB Couture, j’aimerais prendre rendez-vous pour une tenue sur mesure.",
+    tenue: (nom: string) => `Bonjour MB, j’ai vu la tenue « ${nom} » sur votre site. J’aimerais la même pour mon événement.`,
     wousoulan: "Bonjour MB Wousoulan, j’aimerais commander. Quelles senteurs avez-vous ?",
     senteur: (nom: string) => `Bonjour MB Wousoulan, je suis intéressée par : ${nom}.`,
     photo: "Bonjour MB, je vous envoie ma photo en tenue MB pour la galerie des chic clientes.",
@@ -67,6 +74,21 @@ export const site = {
     { video: "/medias/accueil/video-2.mp4", image: "/medias/accueil/video-2.jpg", nom: "Fuchsia", cadre: "52% 30%", son: false },
     { video: "/medias/accueil/video-3.mp4", image: "/medias/accueil/video-3.jpg", nom: "Cuivre", cadre: "45% 40%", son: false },
   ],
+
+  // Un seul événement, toutes les tenues dans l'ordre. "fond" est la couleur derrière les photos.
+  evenement: {
+    titre: "Du début à la fin, c’est MB.",
+    texte: "Un seul événement, plusieurs tenues, et un seul choix pour toutes.",
+    tenues: [
+      { nom: "Prune et noir", fond: "#35091f", ...serie("prune", 5) },
+      { nom: "Vert émeraude", fond: "#0a3533", ...serie("emeraude", 5) },
+      { nom: "Blanc et or", fond: "#40290a", ...serie("blanc", 9) },
+      { nom: "Bleu nuit", fond: "#0d1535", ...serie("bleu", 5) },
+      { nom: "Grenat et or", fond: "#430a16", ...serie("grenat", 4) },
+      { nom: "Noir", fond: "#151210", ...serie("noir", 3) },
+      { nom: "Gris à fleurs", fond: "#2d302b", ...serie("fleurs", 3) },
+    ],
+  },
 
   brode: {
     intro: "Des brodés de luxe, choisis pièce par pièce. Touchez, agrandissez, puis demandez le vôtre.",
@@ -144,7 +166,7 @@ export const site = {
     lien: "https://www.tiktok.com/@mamibellechoco",
   })),
 
-  credits: "Vidéo rouge : Tkas Photographie",
+  credits: "Vidéo rouge : Tkas Photographie. Photos de l’événement : Mali Photo",
   concept: "Concept non officiel, imaginé pour MB.",
   auteur: "", // votre nom ou votre marque
 };

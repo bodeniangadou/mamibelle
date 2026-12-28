@@ -1,4 +1,5 @@
 import Ouverture from "@/composants/Ouverture";
+import Evenement from "@/composants/Evenement";
 import Rideau from "@/composants/Rideau";
 import Rayon from "@/composants/Rayon";
 import Defile from "@/composants/Defile";
@@ -14,6 +15,7 @@ export default function Accueil() {
   return (
     <>
       <Ouverture />
+      <Evenement />
       <Rideau />
       <Rayon />
       <section className="couture">
