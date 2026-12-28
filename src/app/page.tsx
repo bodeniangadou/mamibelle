@@ -4,6 +4,7 @@ import Rayon from "@/composants/Rayon";
 import Defile from "@/composants/Defile";
 import Fumee from "@/composants/Fumee";
 import Portrait from "@/composants/Portrait";
+import Trophee from "@/composants/Trophee";
 import Mur from "@/composants/Mur";
 import Videos from "@/composants/Videos";
 import { Lien } from "@/composants/Cadre";
@@ -39,6 +40,7 @@ export default function Accueil() {
       <Portrait>
         <p><Lien className="lien" href="/mamibelle">Son histoire</Lien></p>
       </Portrait>
+      <Trophee />
       {site.clientes.length > 0 && (
         <section className="clientes">
           <div className="clientes-tete">

@@ -5,9 +5,6 @@
    gardant le même nom, sans rien toucher ici.
    ============================================================ */
 
-/** Mettez false quand le trophée est rempli : la mention « À compléter » disparaît. */
-export const provisoire = true;
-
 /** Les couleurs du filtre des chic clientes, avec leur pastille. */
 export const teintes: Record<string, string> = {
   Blanc: "#ece6da", Bleu: "#1f3d7a", Vert: "#0f6b5c", "Rose et rouge": "#b01f6e", Noir: "#141212", "Brun et gris": "#8a5a3a",
@@ -200,14 +197,19 @@ export const site = {
     abonnesTexte: "abonnés la suivent sur TikTok",
 // "video" est facultatif, comme pour le défilé.
     photos: [
-      { image: "/medias/videos/video-3.jpg", video: "/medias/videos/video-3.mp4" },
       { image: "/medias/mamibelle/photo-3.jpg", video: "" },
-      { image: "/medias/videos/video-1.jpg", video: "/medias/videos/video-1.mp4" },
+      { image: "/medias/videos/video-3.jpg", video: "/medias/videos/video-3.mp4" },
     ],
   },
 
-  // Écrivez le vrai nom et l'année dès que vous les avez.
-  trophee: { nom: "Nom du trophée", annee: "Année", image: "/medias/mamibelle/trophee.jpg" },
+  // Le trophée. Videz "nom" pour cacher la section.
+  trophee: {
+    nom: "Influence féminine",
+    date: "Août 2026",
+    texte: "Mamibelle a reçu le trophée de l’influence féminine. Sur scène, elle portait un brodé bleu nuit à fleurs.",
+    image: "/medias/mamibelle/trophee.jpg",
+    tenue: "/medias/mamibelle/robe-bleue.jpg",
+  },
 
   // "nom" est facultatif. Mettez seulement des clientes d'accord pour y être.
   // "couleur" sert au filtre de la galerie (les couleurs possibles sont dans "teintes", en haut).

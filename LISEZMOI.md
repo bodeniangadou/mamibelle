@@ -21,13 +21,10 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 | `wousoulan/senteur-1.jpg` à `senteur-3.jpg` | Les produits | 900 x 1200 |
 | `clientes/cliente-1.jpg` à `cliente-26.jpg` | Chic clientes : le mur de l'accueil, la galerie, les brodés, le défilé et les occasions. La couleur de chaque photo se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 de large |
 | `mamibelle/portrait.jpg` | Le grand portrait de la CEO | 1200 x 2000 |
-| `mamibelle/photo-3.jpg` | Son histoire, avec deux vidéos de `videos/` | 1000 x 1300 |
-| `mamibelle/trophee.jpg` | Le trophée | 1000 x 1000 |
+| `mamibelle/photo-3.jpg` | Son histoire, avec une vidéo de `videos/` | 1000 x 1300 |
+| `mamibelle/trophee.jpg`, `robe-bleue.jpg` | Le trophée et la tenue de la soirée | 1200 de large, plus une copie `-m.jpg` en 640 |
 
 Gardez chaque vidéo sous 3 Mo pour que le site reste rapide.
-
-Quand le trophée est rempli, mettez `provisoire = false` dans `src/site.config.ts` :
-la mention « À compléter » disparaît.
 
 ## 3. Changer les textes
 Tout est dans `src/site.config.ts` : slogan, numéro, réseaux, noms des brodés,
