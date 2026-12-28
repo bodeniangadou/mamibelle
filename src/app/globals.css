@@ -333,8 +333,10 @@ dialog::backdrop { background: #0b0a09d9; }
 
 .histoire { padding: clamp(80px, 10vw, 160px) var(--marge); display: grid; gap: clamp(44px, 6vw, 90px); }
 .histoire p { font: 400 clamp(26px, 3vw, 50px)/1.25 var(--titre); max-width: 24em; margin-bottom: 0.7em; }
-.histoire-photos { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: end; }
-.histoire-photos :is(img, video) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 15%; }
+/* Chaque photo garde sa forme : même hauteur sur une ligne, rien n'est coupé */
+.histoire-photos { display: flex; flex-wrap: wrap; gap: 12px; }
+.histoire-photos figure { flex: var(--forme) 1 calc(var(--forme) * 24vw); aspect-ratio: var(--forme); min-width: 0; }
+.histoire-photos :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
 .trophee { display: grid; grid-template-columns: 52fr 48fr; align-items: center; gap: clamp(28px, 6vw, 110px); background: #0b0a09; color: #f7f5f1; padding: clamp(70px, 9vw, 140px) var(--marge); overflow: clip; }
 .trophee-photos { position: relative; padding: 0 22% 9% 0; }
 .trophee-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: clip-path 1.5s var(--doux-mvt); }
@@ -436,7 +438,7 @@ dialog::backdrop { background: #0b0a09d9; }
   .occasions-images { height: 118vw; }
   .videos-rang { grid-template-columns: 1fr 1fr; }
   .trophee { grid-template-columns: 1fr; }
-  .histoire-photos { grid-template-columns: 1fr 1fr; }
+  .histoire-photos figure { flex-basis: calc(var(--forme) * 58vw); }
   .reseaux.sujets a span:last-child { display: none; }
   .signature { flex-direction: column; align-items: start; padding-bottom: 70px; }
   .signature p { text-align: left; }

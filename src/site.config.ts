@@ -200,10 +200,12 @@ export const site = {
     devise: "L’élégance est la seule beauté qui ne se fane jamais",
     abonnes: "164,5K",
     abonnesTexte: "abonnés la suivent sur TikTok",
-// "video" est facultatif, comme pour le défilé.
+    // "video" est facultatif. "forme" = largeur divisée par hauteur : la photo se voit ainsi en entier.
     photos: [
-      { image: "/medias/mamibelle/photo-rose.jpg", video: "" },
-      { image: "/medias/videos/video-3.jpg", video: "/medias/videos/video-3.mp4" },
+      { image: "/medias/mamibelle/photo-rose.jpg", video: "", forme: 900 / 1638, texte: "Mamibelle en brodé fuchsia" },
+      { image: "/medias/mamibelle/portrait.jpg", video: "", forme: 916 / 1662, texte: "Mamibelle en brodé vert bouteille" },
+      { image: "/medias/mamibelle/photo-3.jpg", video: "", forme: 760 / 960, texte: "Mamibelle en brodé vert turquoise" },
+      { image: "/medias/videos/video-3.jpg", video: "/medias/videos/video-3.mp4", forme: 9 / 16, texte: "Mamibelle en brodé rouge" },
     ],
   },
 

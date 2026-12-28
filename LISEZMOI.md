@@ -22,7 +22,7 @@ site se met à jour, sans toucher au code. Format : `.jpg` et `.mp4`.
 | `wousoulan/senteur-1.jpg` à `senteur-3.jpg` | Les produits | 900 x 1200 |
 | `clientes/cliente-1.jpg` à `cliente-26.jpg` | Chic clientes : le mur de l'accueil, la galerie, les brodés, le défilé et les occasions. La couleur de chaque photo se règle dans `site.config.ts` | 900 x 1600, plus une copie `-m.jpg` en 560 de large |
 | `mamibelle/portrait-vert.jpg` | Le grand portrait de la CEO | 1200 x 2000 |
-| `mamibelle/photo-rose.jpg` | Son histoire, avec une vidéo de `videos/` | 1000 x 1300 |
+| `mamibelle/photo-rose.jpg`, `portrait.jpg`, `photo-3.jpg` | La page de son histoire, avec une vidéo de `videos/`. Leur forme se règle dans `site.config.ts` | 900 de large |
 | `mamibelle/trophee.jpg`, `robe-bleue.jpg` | Le trophée et la tenue de la soirée | 1200 de large, plus une copie `-m.jpg` en 640 |
 
 Gardez chaque vidéo sous 3 Mo pour que le site reste rapide.

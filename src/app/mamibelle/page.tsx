@@ -13,7 +13,11 @@ export default function PageMamibelle() {
       <Portrait titre="h1" />
       <section className="histoire">
         <div>{ceo.histoire.map((p) => <p key={p}>{p}</p>)}</div>
-        <div className="histoire-photos">{ceo.photos.map((p) => (p.video ? <Film key={p.image} video={p.video} image={p.image} nom="Mamibelle en tenue MB" /> : <img key={p.image} src={p.image} alt="Mamibelle en tenue MB" loading="lazy" />))}</div>
+        <div className="histoire-photos">{ceo.photos.map((p) => (
+          <figure key={p.image} style={{ "--forme": p.forme } as React.CSSProperties}>
+            {p.video ? <Film video={p.video} image={p.image} nom={p.texte} /> : <img src={p.image} alt={p.texte} loading="lazy" />}
+          </figure>
+        ))}</div>
       </section>
       <Trophee />
     </>
