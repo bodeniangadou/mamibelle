@@ -36,6 +36,15 @@ export default function Entete() {
     return () => removeEventListener("scroll", f);
   }, [chemin]);
 
+  // Menu ouvert sur téléphone : la page derrière ne bouge plus, et Échap le ferme.
+  useEffect(() => {
+    if (!menu) return;
+    const racine = document.documentElement, f = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    racine.style.overflow = "hidden";
+    addEventListener("keydown", f);
+    return () => { racine.style.overflow = ""; removeEventListener("keydown", f); };
+  }, [menu]);
+
   const changer = (e: React.MouseEvent) => {
     const racine = document.documentElement;
     const suivant = !nuit;
@@ -60,17 +69,21 @@ export default function Entete() {
         <Lien href="/" aria-label="MB, accueil" onClick={() => setMenu(false)}>
           <Logo className="entete-logo" />
         </Lien>
-        <nav className={menu ? "ouvert" : ""} aria-label="Menu principal" id="menu">
-          {liens.map(([h, t]) => (
-            <Lien key={h} href={h} aria-current={chemin === h ? "page" : undefined} onClick={() => setMenu(false)}>{t}</Lien>
+        <nav className={menu ? "ouvert" : ""} aria-label="Menu principal" id="menu" data-lenis-prevent>
+          {liens.map(([h, t], i) => (
+            <Lien key={h} style={{ "--i": i } as React.CSSProperties} href={h} aria-current={chemin === h ? "page" : undefined} onClick={() => setMenu(false)}>{t}</Lien>
           ))}
+          <div className="menu-bas">
+            <a className="bouton" href={wa(site.messages.general)} target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+            <a className="lien" href={`tel:${site.telephone.replace(/ /g, "")}`}>Appeler le {site.telephone}</a>
+          </div>
         </nav>
         <div className="entete-actions">
           <button className="astre" onClick={changer} aria-label={nuit ? "Passer au thème jour" : "Passer au thème nuit"}>
             <span data-nuit={nuit} />
           </button>
-          <button className="menu-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="menu">
-            {menu ? "Fermer" : "Menu"}
+          <button className="menu-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="menu" aria-label={menu ? "Fermer le menu" : "Ouvrir le menu"}>
+            <i /><i /><i />
           </button>
         </div>
       </header>

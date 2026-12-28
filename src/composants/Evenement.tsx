@@ -11,9 +11,9 @@ export default function Evenement() {
   const { tenues, moment, titre, texte } = site.evenement;
   const [{ t, temps }, setOu] = useState({ t: 0, temps: 0 });
   const [visible, setVisible] = useState(false);
-  const [cadres, setCadres] = useState(1); // une seule photo sur téléphone, trois sur grand écran
+  const [cadres, setCadres] = useState(2); // sur téléphone : une grande photo et la suivante en petit ; trois photos sur grand écran
   useEffect(() => {
-    const m = matchMedia("(max-width: 860px), (max-aspect-ratio: 1/1)"), f = () => setCadres(m.matches ? 1 : 3);
+    const m = matchMedia("(max-width: 860px), (max-aspect-ratio: 1/1)"), f = () => setCadres(m.matches ? 2 : 3);
     f(); m.addEventListener("change", f);
     return () => m.removeEventListener("change", f);
   }, []);
@@ -35,7 +35,9 @@ export default function Evenement() {
     return () => clearTimeout(m);
   }, [t, temps, visible, tenues, cadres]);
 
-  const tenue = tenues[t], n = tenue.photos.length, pas = n >= 6 ? 3 : n === 5 ? 2 : 1;
+  const tenue = tenues[t], n = tenue.photos.length, pas = cadres === 2 ? 1 : n >= 6 ? 3 : n === 5 ? 2 : 1;
+  // On touche la photo : la suivante arrive, puis la tenue suivante.
+  const photoSuivante = () => (temps + 1 < Math.ceil(n / pas) ? setOu({ t, temps: temps + 1 }) : aller(t + 1));
   const photo = (j: number) => tenue.photos[(temps * pas + j) % n];
   return (
     <section className={"evenement" + (visible ? " joue" : "")} ref={section} data-sans-wa style={{ "--ton": tenue.fond } as React.CSSProperties} aria-label={titre}>
@@ -48,7 +50,7 @@ export default function Evenement() {
       </div>
       <div className="ev-scene"
         onPointerDown={(e) => { x0.current = e.clientX; }}
-        onPointerUp={(e) => { const d = e.clientX - (x0.current ?? e.clientX); x0.current = null; if (Math.abs(d) > 45) aller(t - Math.sign(d)); }}>
+        onPointerUp={(e) => { const d = e.clientX - (x0.current ?? e.clientX); x0.current = null; if (Math.abs(d) > 45) aller(t - Math.sign(d)); else if (Math.abs(d) < 10) photoSuivante(); }}>
         {[0, 1, 2].slice(0, cadres).map((j) => (
           <div key={j} className={"ev-cadre c" + j}><Vue src={photo(j)} pans={temps === 0} alt={j ? "" : `Tenue ${tenue.nom}, en brodé MB`} /></div>
         ))}

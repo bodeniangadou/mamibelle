@@ -8,8 +8,6 @@ import { Lien } from "./Cadre";
 // Si la personne coupe le son, on s'en souvient quand elle revient sur l'accueil.
 let sonRefuse = false;
 
-const VISIBLES = 4; // volets côte à côte sur grand écran
-
 /** L'accroche : on arrive directement sur les vidéos, qui s'ouvrent comme des pans de tissu.
     Le son part tout de suite si le navigateur l'autorise, sinon au premier toucher. */
 export default function Ouverture() {
@@ -20,16 +18,22 @@ export default function Ouverture() {
   courant.current = actif;
   const films = useRef<(HTMLVideoElement | null)[]>([]);
   const section = useRef<HTMLElement>(null);
+  const x0 = useRef<number | null>(null);
+  const glisse = useRef(false);
   const visible = useRef(true);
   const musique = useRef<HTMLAudioElement>(null);
-  const [debut, setDebut] = useState(0); // le premier volet montré
-  const [suite, setSuite] = useState(-1); // la vidéo suivante, chargée un peu avant son tour
+  const [charge, setCharge] = useState(false); // les autres vidéos partent dès que la première est prête
+  const [vu, setVu] = useState(true);
+  const dernier = useRef(-1);
   const n = site.ouverture.length;
+
+  const aller = (i: number) => { if (i !== courant.current) setActif(i); };
 
   const lancer = (i: number) => {
     const v = films.current[i];
     if (!v) return;
-    v.currentTime = 0;
+    if (dernier.current !== i || v.ended) v.currentTime = 0;
+    dernier.current = i;
     const avecSon = veutSon.current && visible.current && site.ouverture[i].son;
     jouer(v, avecSon).then((ok) => { if (avecSon) setSon(ok); });
   };
@@ -46,16 +50,20 @@ export default function Ouverture() {
   // iPhone n'autorise un son que s'il est lancé pendant un toucher : on le lance donc une fois, encore silencieux.
   const debloquer = () => { musique.current?.play().then(accorder).catch(() => {}); };
 
+  // Toutes les vidéos bougent en même temps ; celle du moment est en grand, les autres tournent en boucle.
   useEffect(() => {
-    films.current.forEach((v, i) => { if (v && i !== actif) v.pause(); });
+    if (!vu) { films.current.forEach((v) => v?.pause()); return; }
+    films.current.forEach((v, i) => { if (v && i !== actif && charge) jouer(v); });
     lancer(actif);
-    setDebut((d) => (actif < d || actif >= d + VISIBLES ? Math.min(actif, Math.max(0, n - VISIBLES)) : d));
-    const s = setTimeout(() => setSuite((actif + 1) % n), 1800);
     // Secours : si une vidéo ne finit jamais, on passe quand même à la suivante.
-    const t = setTimeout(() => setActif((a) => (a + 1) % n), 9000);
-    return () => { clearTimeout(t); clearTimeout(s); };
+    const t = setTimeout(() => aller((actif + 1) % n), 9000);
+    return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actif]);
+  }, [actif, charge, vu]);
+  useEffect(() => {
+    const t = setTimeout(() => setCharge(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(accorder, [actif, son]);
   useEffect(() => {
@@ -82,7 +90,7 @@ export default function Ouverture() {
       debloquer();
       const v = films.current[0];
       if (courant.current === 0 && v) jouer(v, true).then(setSon);
-      else { setSon(true); if (!cible?.closest?.("button")) setActif(0); }
+      else { setSon(true); if (!cible?.closest?.("button")) aller(0); }
     };
     types.forEach((t) => addEventListener(t, toucher));
     return fin;
@@ -92,6 +100,7 @@ export default function Ouverture() {
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
+      setVu(e.isIntersecting);
       const v = films.current[courant.current];
       if (!e.isIntersecting) films.current.forEach((x) => x && (x.muted = true));
       else if (v && sonActif.current && site.ouverture[courant.current].son) v.muted = false;
@@ -110,9 +119,12 @@ export default function Ouverture() {
     setSon(suivant);
     if (suivant) debloquer();
     if (!suivant) films.current.forEach((v) => v && (v.muted = true));
-    else if (actif !== 0) setActif(0);
+    else if (actif !== 0) aller(0);
     else lancer(0);
   };
+
+  // La place sur le manège : 0 devant, -1 et 1 sur les côtés, -2 et 2 derrière.
+  const place = (i: number) => ((i - actif + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
 
   // Les images suivent légèrement la souris.
   const bouger = (e: React.PointerEvent) => {
@@ -125,16 +137,18 @@ export default function Ouverture() {
   return (
     <>
       <section className="ouverture" ref={section} onPointerMove={bouger}>
-        <div className="volets">
+        <div className="volets"
+          onPointerDown={(e) => { x0.current = e.clientX; glisse.current = false; }}
+          onPointerUp={(e) => { const d = e.clientX - (x0.current ?? e.clientX); x0.current = null; if (Math.abs(d) > 40) { glisse.current = true; aller((actif - Math.sign(d) + n) % n); } }}>
           {site.ouverture.map((o, i) => (
-            <button key={o.video} className={"volet" + (i === actif ? " actif" : "") + (i < debut || i >= debut + VISIBLES ? " cache" : "")} style={{ "--i": i } as React.CSSProperties} onClick={() => setActif(i)} onPointerMove={(e) => { if (e.pointerType === "mouse" && i !== actif && (e.movementX || e.movementY)) setActif(i); }} aria-label={`Voir la tenue ${o.nom}`} aria-pressed={i === actif}>
-              <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={i < debut + VISIBLES || i === suite ? o.image : undefined} muted playsInline preload={i === 0 || i === actif || i === suite ? "auto" : "none"} onTimeUpdate={(e) => e.currentTarget.parentElement!.style.setProperty("--t", String(e.currentTarget.currentTime / (e.currentTarget.duration || 1)))} onEnded={() => i === actif && setActif((i + 1) % n)} style={{ objectPosition: o.cadre }} />
+            <button key={o.video} className={"volet" + (i === actif ? " actif" : "")} data-d={Math.abs(place(i))} style={{ "--i": i, "--cote": Math.sign(place(i)) } as React.CSSProperties} onClick={() => { if (!glisse.current) aller(i); }} aria-label={`Voir la tenue ${o.nom}`} aria-pressed={i === actif}>
+              <video ref={(v) => { films.current[i] = v; }} src={o.video} poster={o.image} muted playsInline loop={i !== actif} preload={i === 0 || charge ? "auto" : "none"} onCanPlayThrough={i ? undefined : () => setCharge(true)} onTimeUpdate={(e) => e.currentTarget.parentElement!.style.setProperty("--t", String(e.currentTarget.currentTime / (e.currentTarget.duration || 1)))} onEnded={() => i === actif && aller((i + 1) % n)} style={{ objectPosition: o.cadre }} />
               <span>{o.nom}</span>
               <i className="avance" />
             </button>
           ))}
         </div>
-        <audio ref={musique} src={site.musique} preload={suite < 0 ? "none" : "auto"} loop />
+        <audio ref={musique} src={site.musique} preload={charge ? "auto" : "none"} loop />
         <svg className="ouverture-ruban" viewBox="100 520 980 380" aria-hidden="true">
           <defs>
             <mask id="m-ouv" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
@@ -143,7 +157,7 @@ export default function Ouverture() {
           </defs>
           <path d={RUBAN} fill="url(#or-fixe)" mask="url(#m-ouv)" />
         </svg>
-        <button className="son" onClick={basculer} aria-pressed={son}><i className={"ondes" + (son ? " jouent" : "")} aria-hidden="true"><b /><b /><b /><b /></i>{son ? "Couper le son" : "Mettre le son"}</button>
+        <button className={"son" + (son ? "" : " coupe")} onClick={basculer} aria-pressed={son}><i className={"ondes" + (son ? " jouent" : "")} aria-hidden="true"><b /><b /><b /><b /></i>{son ? "Couper le son" : "Mettre le son"}</button>
         <div className="ouverture-texte">
           <h1>
             {site.slogan.map((l) => (

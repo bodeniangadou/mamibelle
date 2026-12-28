@@ -110,13 +110,11 @@ export const site = {
   // L'ouverture. La 1re vidéo garde son propre son (l'accroche), puis la musique accompagne toutes les autres.
   musique: "/medias/films/ouverture-musique.m4a",
   ouverture: [
-    { video: "/medias/accueil/video-1.mp4", image: "/medias/accueil/video-1.jpg", nom: "Rouge à roses", cadre: "50% 60%", son: true },
+    { video: "/medias/films/ouverture-rouge.mp4", image: "/medias/films/ouverture-rouge.jpg", nom: "Rouge à roses", cadre: "50% 50%", son: true },
+    { video: "/medias/films/ouverture-blanc.mp4", image: "/medias/films/ouverture-blanc.jpg", nom: "Blanc et or", cadre: "50% 30%", son: false },
     { video: "/medias/films/ouverture-vert.mp4", image: "/medias/films/ouverture-vert.jpg", nom: "Vert émeraude", cadre: "50% 22%", son: false },
-    { video: "/medias/films/ouverture-blanc.mp4", image: "/medias/films/ouverture-blanc.jpg", nom: "Blanc", cadre: "50% 30%", son: false },
     { video: "/medias/films/ouverture-grenat.mp4", image: "/medias/films/ouverture-grenat.jpg", nom: "Grenat", cadre: "50% 40%", son: false },
-    { video: "/medias/films/ouverture-argent.mp4", image: "/medias/films/ouverture-argent.jpg", nom: "Blanc argent", cadre: "50% 22%", son: false },
     { video: "/medias/films/ouverture-fuchsia.mp4", image: "/medias/films/ouverture-fuchsia.jpg", nom: "Fuchsia", cadre: "50% 25%", son: false },
-    { video: "/medias/films/ouverture-fleurs.mp4", image: "/medias/films/ouverture-fleurs.jpg", nom: "Brun à fleurs", cadre: "50% 25%", son: false },
   ],
 
   // Un seul événement, toutes les tenues dans l'ordre. La plus récente passe en premier. "fond" est la couleur derrière les photos.
@@ -134,6 +132,15 @@ export const site = {
       { nom: "Noir", fond: "#151210", ...serie("noir", 3) },
       { nom: "Gris à fleurs", fond: "#2d302b", ...serie("fleurs", 3) },
     ],
+  },
+
+  // La tenue à 360°. Mettez images à 0 pour cacher la section.
+  tour: {
+    titre: "Faites-la tourner",
+    texte: "Devant, derrière, les manches, le tombé : regardez la tenue de tous les côtés avant de choisir.",
+    nom: "Blanc et or, grand volume",
+    dossier: "/medias/tour/",
+    images: 81,
   },
 
   brode: {
