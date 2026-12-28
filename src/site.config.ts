@@ -191,7 +191,7 @@ export const site = {
   ceo: {
     nom: "Mamibelle",
     role: "CEO de MB",
-    portrait: "/medias/mamibelle/portrait.jpg",
+    portrait: "/medias/mamibelle/portrait-rose.jpg",
     texte: "Derrière MB Brodé, MB Couture et MB Wousoulan, il y a une seule femme et une seule signature : la sienne.",
     histoire: [
       "Mamibelle porte ce qu’elle vend. Sur ses vidéos, on voit le brodé bouger, la coupe tomber, les détails de près.",

@@ -204,9 +204,10 @@ button { cursor: pointer; }
 .wousoulan p { max-width: 23em; margin-bottom: 30px; }
 
 /* ---------- Mamibelle ---------- */
-.mamibelle { position: relative; display: grid; grid-template-columns: 46fr 54fr; overflow: clip; }
-.mamibelle figure { height: min(112vh, 82vw); }
-.mamibelle figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.mamibelle { padding-top: 72px; position: relative; display: grid; grid-template-columns: auto 1fr; overflow: clip; }
+/* La photo se voit toujours en entier, jamais coupée */
+.mamibelle figure { height: max(100svh - 72px, 600px); aspect-ratio: 900 / 1638; }
+.mamibelle figure img { width: 100%; height: 100%; object-fit: cover; }
 .mamibelle-texte { align-self: center; padding: 80px var(--marge) 80px clamp(28px, 5vw, 90px); position: relative; z-index: 3; }
 .mamibelle :is(h1, h2) { font-size: clamp(60px, 8.6vw, 156px); margin-left: -0.04em; }
 .mamibelle .role { color: var(--or-texte); font-size: 1.2em; margin: 10px 0 34px; }
@@ -215,7 +216,7 @@ button { cursor: pointer; }
 .abonnes { display: inline-flex; align-items: baseline; gap: 12px; min-height: 48px; }
 .abonnes strong { font: 400 clamp(38px, 3.6vw, 58px)/1 var(--titre); color: var(--or-texte); }
 .abonnes:hover { text-decoration: underline; text-underline-offset: 6px; }
-.mamibelle-ruban { position: absolute; z-index: 2; left: -2%; bottom: 3%; width: 51%; height: 25%; pointer-events: none; opacity: 0.95; }
+.mamibelle-ruban { position: absolute; z-index: 2; left: -2%; bottom: 3%; width: min(36%, 62svh); height: 20%; pointer-events: none; opacity: 0.95; }
 
 /* ---------- Clientes ---------- */
 .clientes { padding: clamp(80px, 10vw, 160px) var(--marge); }
@@ -421,10 +422,10 @@ dialog::backdrop { background: #0b0a09d9; }
   .defile figure { width: 70vw; }
   .wousoulan { align-items: start; }
   .mamibelle { grid-template-columns: 1fr; }
-  .mamibelle figure { height: 118vw; }
+  .mamibelle figure { height: auto; width: 100%; }
   .mamibelle :is(h1, h2) { font-size: 19.5vw; }
   .mamibelle-texte { padding: 40px var(--marge) 80px; }
-  .mamibelle-ruban { bottom: auto; top: 84vw; width: 104%; height: 36vw; }
+  .mamibelle-ruban { bottom: auto; top: calc(72px + 152vw); width: 104%; height: 32vw; }
   .catalogue { grid-template-columns: 1fr 1fr; }
   .coupon { display: block; }
   .coupon span { display: block; }
