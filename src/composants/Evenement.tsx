@@ -8,7 +8,7 @@ const MESURES = 3; // et chaque tenue, 3 temps
 
 /** Un événement, du début à la fin en MB : les tenues se suivent toutes seules, comme un film. */
 export default function Evenement() {
-  const { tenues, moment, titre, texte } = site.evenement;
+  const { tenues, moment, titre, texte, signature } = site.evenement;
   const [{ t, temps }, setOu] = useState({ t: 0, temps: 0 });
   const [visible, setVisible] = useState(false);
   const [cadres, setCadres] = useState(2); // sur téléphone : une grande photo et la suivante en petit ; trois photos sur grand écran
@@ -45,7 +45,7 @@ export default function Evenement() {
         <p className="ev-moment">{moment}</p>
         <h2>{titre}</h2>
         <p>{texte}</p>
-        <p className="ev-nom" key={tenue.nom}>{tenue.nom}</p>
+        <p className="ev-nom" key={tenue.nom}>{tenue.nom}<small>{signature}</small></p>
         <a className="bouton clair" href={wa(site.messages.tenue(tenue.nom))} target="_blank" rel="noopener">Je veux cette tenue</a>
       </div>
       <div className="ev-scene"
@@ -59,6 +59,7 @@ export default function Evenement() {
         {tenues.map((x, i) => (
           <button key={x.nom} aria-pressed={i === t} aria-label={`Tenue ${x.nom}`} onClick={() => aller(i)}>
             <img src={x.mini} alt="" loading="lazy" />
+            <span>{x.nom}</span>
             <i key={i === t ? "oui" : "non"} style={{ animationDuration: `${TEMPS * MESURES}ms` }} />
           </button>
         ))}

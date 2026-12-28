@@ -141,6 +141,7 @@ button { cursor: pointer; }
 .ev-texte p { max-width: 22em; }
 .ev-texte .ev-moment { color: #e9bd5b; margin-bottom: 0.7em; }
 .ev-texte .ev-nom { font: 400 clamp(26px, 2.4vw, 42px)/1.15 var(--titre); color: #e9bd5b; margin: 1.1em 0 0.7em; animation: vient 0.9s var(--doux-mvt); }
+.ev-texte .ev-nom small { display: block; margin-top: 0.4em; font: 400 18px/1.4 var(--corps); color: #f7f5f1; }
 .ev-scene { display: flex; justify-content: flex-end; align-items: center; gap: clamp(10px, 1.2vw, 20px); min-height: 0; touch-action: pan-y; user-select: none; }
 .ev-cadre { position: relative; aspect-ratio: 9 / 16; min-width: 0; flex: 0 1 auto; }
 .ev-cadre.c0 { height: 100%; }
@@ -159,9 +160,9 @@ button { cursor: pointer; }
 @keyframes ev-pan { from { clip-path: inset(0 0 100% 0); translate: 0 -5%; } to { clip-path: inset(0); translate: 0 0; } }
 @keyframes ev-souffle { from { transform: translateY(8px); } to { transform: translateY(-8px); } }
 .ev-fil { grid-column: 1 / -1; display: flex; gap: clamp(8px, 1vw, 16px); position: relative; z-index: 3; }
-.ev-fil button { position: relative; flex: 0 1 60px; padding-bottom: 9px; opacity: 0.55; transition: opacity 0.5s; }
+.ev-fil button { position: relative; flex: 1 1 0; display: flex; align-items: center; gap: 16px; padding-bottom: 11px; text-align: left; font: 400 clamp(20px, 1.6vw, 28px)/1.15 var(--titre); opacity: 0.6; transition: opacity 0.5s; }
 .ev-fil button:hover, .ev-fil [aria-pressed="true"] { opacity: 1; }
-.ev-fil img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; }
+.ev-fil img { flex: none; width: 58px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; }
 .ev-fil i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #ddae45; transform: scaleX(0); transform-origin: 0 50%; }
 .joue .ev-fil [aria-pressed="true"] i { animation: ev-avance linear forwards; }
 @keyframes ev-avance { to { transform: scaleX(1); } }
@@ -409,7 +410,9 @@ dialog::backdrop { background: #0b0a09d9; }
   .ev-texte h2 + p { display: none; }
   .ev-texte .ev-moment { color: #fff; font-weight: 500; margin-bottom: 0.4em; text-shadow: 0 0 14px #000c, 0 1px 3px #000a; }
   .ev-texte .ev-nom { margin: 0.35em 0 0.5em; font-size: clamp(22px, 6.2vw, 30px); max-width: 68vw; }
-  .ev-fil button { flex: 1 1 0; }
+  .ev-fil button { gap: 9px; font-size: 17px; }
+  .ev-fil img { width: 42px; }
+  .ev-texte .ev-nom small { font-size: 16px; }
 
   .eventail { --h: min(60svh, 118vw); }
   .eventail button { transform: translateX(-50%) translateX(calc(var(--d) * 9vw)) rotate(calc(var(--d) * 8deg)) scale(0.9); }
