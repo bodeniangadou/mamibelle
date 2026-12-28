@@ -386,13 +386,13 @@ dialog::backdrop { background: #0b0a09d9; }
   .entete nav .menu-bas .lien { background: none; }
   .entete > a { position: relative; z-index: 2; }
 
-  .ouverture { display: block; }
-  .volets { --l: min(46vw, (100svh - 385px) * 0.5625); --h: calc(var(--l) * 1.7778); position: absolute; inset: 78px 0 auto; height: calc(var(--h) + 24px); margin: 0; perspective: 900px; }
+  .ouverture { --bas: 475px; display: block; }
+  .volets { --l: min(46vw, (100svh - var(--bas)) * 0.5625); --h: calc(var(--l) * 1.7778); position: absolute; inset: 78px 0 auto; height: calc(var(--h) + 24px); margin: 0; perspective: 900px; }
   .volet span { font-size: 22px; }
   .ouverture-texte { position: absolute; inset: auto 0 0; padding: 0 var(--marge) calc(28px + env(safe-area-inset-bottom)); }
   .ouverture h1 { font-size: clamp(38px, 12.6vw, 92px); }
   .ouverture-texte p { margin-bottom: 18px; }
-  .son { right: auto; left: 50%; translate: -50% 0; bottom: auto; top: calc(78px + min(46vw, (100svh - 385px) * 0.5625) * 1.7778 + 34px); min-height: 44px; white-space: nowrap; }
+  .son { right: auto; left: 50%; translate: -50% 0; bottom: auto; top: calc(78px + min(46vw, (100svh - var(--bas)) * 0.5625) * 1.7778 + 34px); min-height: 44px; white-space: nowrap; }
   .ouverture-ruban { top: auto; bottom: 210px; left: -8vw; width: 116vw; opacity: 0.3; z-index: 0; }
 
   .evenement { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--marge) calc(16px + env(safe-area-inset-bottom)); gap: 18px; min-height: 600px; }
@@ -457,7 +457,7 @@ dialog::backdrop { background: #0b0a09d9; }
 }
 /* Petits téléphones : l'essentiel sans rien superposer */
 @media (max-width: 860px) and (max-height: 720px) {
-  .ouverture { min-height: 560px; }
+  .ouverture { --bas: 385px; min-height: 560px; }
   .ouverture h1 { font-size: 11vw; margin-bottom: 0.25em; }
   .ouverture-texte p { display: none; }
   .ouverture-texte { padding-bottom: 18px; }
